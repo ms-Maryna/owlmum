@@ -132,10 +132,10 @@ each one does, the research file explains how I chose the idea and the
 parts, and the plan file shows my deadlines and progress. My use of AI
 is recorded in AI_Chat_Log.md.
 
-- [Concept](docs/concept.md)
-- [Hardware](docs/hardware.md)
-- [Research](docs/research.md)
-- [Plan and progress](docs/plan.md)
+- [Concept](doc/concept.md)
+- [Hardware](doc/hardware.md)
+- [Research](doc/research.md)
+- [Plan and progress](doc/plan.md)
 - [AI chat log](AI_Chat_Log.md)
 
 ## Limitations
