@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="doc/images/owlmum-logo.svg" alt="OwlMum logo" width="180">
+</p>
+
+
 # OwlMum
 
 A night watcher for children aged 3 to 10 that does not use a camera.
