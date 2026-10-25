@@ -50,6 +50,14 @@ old girl in Mississippi and spoke to her through it (Boston.com, 2019).
 After reading these stories I was sure that the safest video is the one
 that is never recorded at all.
 
+## Why there is no microphone either
+
+At checkpoint 1 the lecturer asked whether it would be worth adding a
+microphone to detect sound. I decided not to, because a microphone in a
+child's bedroom raises the same privacy problem as a camera. OwlMum only
+uses ambient sensors, which tell the parent what they need to know
+without recording the child.
+
 ## Why I chose children aged 3 to 10
 
 Babies do not understand what a camera is, so the privacy argument is
@@ -67,7 +75,7 @@ name. At first I called it OwlNest, but later I changed it to OwlMum
 because it makes it clearer who is looking after the child. The name
 comes from the mother owl, but any parent can use the app, mum or dad.
 I named the features in the same spirit: Owl Eyes, Nest Climate, Moon
-Watch, Moonlight, Hoot and Morning Report.
+Watch, Moonlight and Morning Report.
 
 ## How I chose the parts
 
@@ -79,9 +87,9 @@ Raspberry Pi 400. It has the same GPIO header as a Pi 4, so all the
 sensors connect in the same way.
 
 The PS1240 piezo buzzer from the list was sold out, so I got the Mini
-5V Buzzer instead. It is an active buzzer, which means it beeps as soon
-as it gets power from a GPIO pin. I did not go for the Grove or Qwiic
-buzzers because they need special connectors.
+5V Buzzer instead. Later I decided not to use the buzzer in OwlMum,
+because any sound in the child's bedroom would wake the child. Parents
+get their warnings on the website instead.
 
 There were two motion sensors on the list. The Mini PIR had sold out,
 so I chose the PIR Motion Sensor Module HC-SR501. It also lets me

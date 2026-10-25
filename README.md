@@ -89,9 +89,6 @@ whether someone has switched on the light.
 Moonlight is a small night light made from an LED. The parent can turn
 it on or off from the website without going into the room.
 
-Hoot is a buzzer that can sound an alert if something serious happens,
-for example if the room gets far too hot.
-
 Morning Report is a summary of the night that the server prepares
 automatically every morning. It shows how many times the child woke up
 and what the average temperature in the room was.

@@ -58,9 +58,12 @@ Moonlight is the night light. This is the one feature where the data
 goes the other way, from the website down to the device. The parent
 presses a button and the LED in the bedroom turns on or off.
 
-Hoot uses the buzzer for serious alerts. A buzzer next to a sleeping
-child would wake them up, so Hoot is only meant for critical situations,
-or the device can be placed in the parents' room for this purpose.
+At first I planned a sixth feature called Hoot, a buzzer that would
+sound an alert. I decided to remove it. OwlMum sits in the child's
+bedroom, so any sound would wake the child, which goes against the
+whole idea of a quiet night watcher. Parents get their warnings on the
+website instead, and the Moonlight night light already shows how a
+parent can control the device from the website.
 
 Morning Report is created by a scheduled job on the server every
 morning. It counts how many times the child woke up and works out the
