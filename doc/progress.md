@@ -62,3 +62,53 @@ website are kept apart.
 - Add the .gitignore file and the AI chat log to the repository
 - Add a login to the website, so nobody can control the device without
   signing in
+
+  ## 25 October 2026
+
+### Moonlight works on the full circuit
+
+The Moonlight LED still turns on and off from the website, now with the
+T-Cobbler and the ribbon cable connected to the Raspberry Pi 400.
+
+![Moonlight LED turned on from the website](images/moonlight-led.jpg)
+
+### Nest Climate: the DHT22 sensor
+
+I connected the DHT22 temperature and humidity sensor to the T-Cobbler.
+Leg 1 goes to 3V3, leg 2 (data) goes to GPIO4, leg 4 goes to GND, and
+a 10k resistor connects leg 1 and leg 2.
+
+![DHT22 sensor connected to the breadboard](images/dht22-circuit.jpg)
+
+
+After that the readings worked. My test script device/dht22_test.py
+reads the values from the files the driver creates:
+
+    Reading failed, trying again
+    Temperature: 19.3 C  Humidity: 66.8 %
+    Reading failed, trying again
+    Temperature: 19.3 C  Humidity: 66.8 %
+    Temperature: 19.3 C  Humidity: 66.8 %
+    Temperature: 19.3 C  Humidity: 66.8 %
+
+The DHT22 sometimes misses a reading, which is normal, so the script
+simply tries again.
+
+### Safe limits for the room
+
+I looked up official advice for the bedroom. The HSE recommends 16 to
+20 degrees, and the EPA recommends keeping humidity below 60 percent.
+My room showed 19.3 degrees and almost 67 percent humidity, so OwlMum
+would warn about damp air. The details are in nest-climate.md.
+
+### Removing the buzzer
+
+I decided not to use the buzzer. OwlMum sits in the child's bedroom,
+and any sound would wake the child. Parents get their warnings on the
+website instead.
+
+### Next steps
+
+- Owl Eyes: connect and test the PIR motion sensor
+- Moon Watch: connect and test the light sensor
+- Show all the live readings and warnings on the website
