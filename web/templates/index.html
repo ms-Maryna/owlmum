@@ -9,17 +9,55 @@
 </head>
 <body class="container py-5 text-center">
   <h1>OwlMum</h1>
-  <p class="lead">Moonlight night light</p>
-  <p>Status: <strong id="moonlight-status">{{ "On" if data.moonlight else "Off" }}</strong></p>
+  <p class="lead">A quiet night watcher for your child's room</p>
+
+  <div id="warnings"></div>
+
+  <div class="row g-3 my-4">
+    <div class="col-6 col-md-3">
+      <div class="card p-3"><h6>Temperature</h6><p class="fs-3" id="temperature">--</p></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3"><h6>Humidity</h6><p class="fs-3" id="humidity">--</p></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3"><h6>Owl Eyes</h6><p class="fs-3" id="motion">--</p></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3"><h6>Moon Watch</h6><p class="fs-3" id="light">--</p></div>
+    </div>
+  </div>
+
+  <h5>Moonlight night light</h5>
+  <p>Status: <strong id="moonlight-status">--</strong></p>
   <button class="btn btn-warning" onclick="setMoonlight('on')">Turn on</button>
   <button class="btn btn-secondary" onclick="setMoonlight('off')">Turn off</button>
 
   <script>
+    function showData(data) {
+      document.getElementById("temperature").textContent =
+        data.temperature === null ? "--" : data.temperature.toFixed(1) + " °C";
+      document.getElementById("humidity").textContent =
+        data.humidity === null ? "--" : data.humidity.toFixed(1) + " %";
+      document.getElementById("motion").textContent = data.motion ? "Moving" : "Still";
+      document.getElementById("light").textContent = data.light === "light" ? "Light" : "Dark";
+      document.getElementById("moonlight-status").textContent = data.moonlight ? "On" : "Off";
+      document.getElementById("warnings").innerHTML = data.warnings
+        .map(w => `<div class="alert alert-warning">${w}</div>`).join("");
+    }
+
+    async function refresh() {
+      const response = await fetch("/keep_alive");
+      showData(await response.json());
+    }
+
     async function setMoonlight(action) {
       const response = await fetch(`/status=moonlight-${action}`, { method: "POST" });
-      const data = await response.json();
-      document.getElementById("moonlight-status").textContent = data.moonlight ? "On" : "Off";
+      showData(await response.json());
     }
+
+    refresh();
+    setInterval(refresh, 2000);
   </script>
 </body>
 </html>
