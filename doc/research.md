@@ -107,11 +107,10 @@ delivery address. This counted as a UK delivery, so there were no
 customs charges. The parcel arrived at the locker on 9 October 2026,
 and I sent the access code to the lecturer so he could collect it.
 
-## Still to research
+## Safe temperature and humidity
 
-I still need to find the recommended temperature and humidity for a
-child's bedroom from an official source, such as the HSE or the NHS.
-These values will become the limits for the Nest Climate warnings.
+I found the recommended limits for the bedroom. They are explained in
+[nest-climate.md](nest-climate.md).
 
 ## References
 
