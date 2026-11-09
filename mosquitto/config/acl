@@ -1,0 +1,9 @@
+# The Raspberry Pi sends readings and receives commands
+user owlmum_device
+topic write sensors/owlmum/status
+topic read commands/owlmum/#
+
+# The web server receives readings and sends commands
+user owlmum_server
+topic read sensors/+/status
+topic write commands/owlmum/#

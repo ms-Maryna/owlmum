@@ -1,0 +1,27 @@
+services:
+  fastapi_app:
+    build: ./server
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mosquitto
+    env_file:
+      - .env
+    environment:
+      - MQTT_HOST=mosquitto
+    volumes:
+      - owlmum_data:/app/data
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_data:/mosquitto/data
+    restart: unless-stopped
+
+volumes:
+  owlmum_data:
+  mosquitto_data:

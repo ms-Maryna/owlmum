@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OwlMum</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <div class="text-center mb-4">
+                    <h1 class="mb-1">OwlMum</h1>
+                    <p class="mb-2">A quiet night watcher for your child's room</p>
+                    <a href="/history" class="btn btn-sm btn-outline-light">History</a>
+                    <a href="/logout" class="btn btn-sm btn-outline-light">Log out</a>
+                </div>
+
+                <div id="warnings"></div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+
+                        <!-- Connection Status -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span class="fs-5 fw-semibold">Device</span>
+                            <span id="connection_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
+                        </div>
+
+                        <!-- Nest Climate -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span class="fs-5 fw-semibold">Temperature</span>
+                            <span id="temperature" class="fs-5">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span class="fs-5 fw-semibold">Humidity</span>
+                            <span id="humidity" class="fs-5">--</span>
+                        </div>
+
+                        <!-- Owl Eyes -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span class="fs-5 fw-semibold">Owl Eyes</span>
+                            <span id="motion_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
+                        </div>
+
+                        <!-- Moon Watch -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span class="fs-5 fw-semibold">Moon Watch</span>
+                            <span id="light_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
+                        </div>
+
+                        <!-- Moonlight Control -->
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <label for="moonlight" class="fs-5 fw-semibold mb-0">Moonlight</label>
+                            <div class="form-check form-switch fs-3 mb-0">
+                                <input class="form-check-input mt-0" type="checkbox" role="switch" id="moonlight">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
