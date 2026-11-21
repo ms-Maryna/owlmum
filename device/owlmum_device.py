@@ -1,4 +1,4 @@
-from gpiozero import LED, DigitalInputDevice, MotionSensor
+from gpiozero import LED, Device
 from time import sleep
 from pathlib import Path
 import json
@@ -16,14 +16,23 @@ MQTT_PASSWORD = os.environ["MQTT_PASSWORD"]
 
 DEVICE_NAME = "owlmum"
 STATUS_TOPIC = f"sensors/{DEVICE_NAME}/status"
-COMMAND_TOPIC = f"commands/{DEVICE_NAME}/moonlight"
+MOONLIGHT_TOPIC = f"commands/{DEVICE_NAME}/moonlight"
+CALIBRATE_TOPIC = f"commands/{DEVICE_NAME}/calibrate"
 
 TEMP_FILE = "/sys/bus/iio/devices/iio:device0/in_temp_input"
 HUMIDITY_FILE = "/sys/bus/iio/devices/iio:device0/in_humidityrelative_input"
 
+LIGHT_PIN = 17
+SENSITIVITY_PIN = 22
+SETTLE_TIME = 0.01
+CALIBRATION_SAMPLES = 6
+
 led = LED(26)
-pir = MotionSensor(23)
-light = DigitalInputDevice(17)
+light_pin = Device.pin_factory.pin(LIGHT_PIN)
+sensitivity_pin = Device.pin_factory.pin(SENSITIVITY_PIN)
+light_pin.function = "input"
+
+calibrate_requested = False
 
 
 def main():
@@ -42,22 +51,72 @@ def main():
         client.loop_stop()
         client.disconnect()
         led.close()
-        pir.close()
-        light.close()
+        light_pin.close()
+        sensitivity_pin.close()
 
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print(f"Connected to {MQTT_HOST}: {reason_code}")
-    client.subscribe(COMMAND_TOPIC)
+    client.subscribe(MOONLIGHT_TOPIC)
+    client.subscribe(CALIBRATE_TOPIC)
 
 
 def on_message(client, userdata, message):
+    global calibrate_requested
     command = message.payload.decode()
-    print(f"Command received: moonlight {command}")
-    if command == "on":
-        led.on()
-    elif command == "off":
-        led.off()
+    if message.topic == MOONLIGHT_TOPIC:
+        print(f"Command received: moonlight {command}")
+        if command == "on":
+            led.on()
+        elif command == "off":
+            led.off()
+    elif message.topic == CALIBRATE_TOPIC and command == "start":
+        print("Command received: calibrate the night light")
+        calibrate_requested = True
+
+
+def set_sensitivity(mode):
+    # high:   only the 100k resistor, so even a dim night light reads as light
+    # medium: the Pi's own pull down resistor (about 50k) is added
+    # low:    the 10k resistor is also connected to ground through GPIO22,
+    #         so only a bright main light still reads as light
+    if mode == "high":
+        light_pin.pull = "floating"
+        sensitivity_pin.function = "input"
+        sensitivity_pin.pull = "floating"
+    elif mode == "medium":
+        light_pin.pull = "down"
+        sensitivity_pin.function = "input"
+        sensitivity_pin.pull = "floating"
+    elif mode == "low":
+        light_pin.pull = "down"
+        sensitivity_pin.function = "output"
+        sensitivity_pin.state = False
+    sleep(SETTLE_TIME)
+
+
+def read_light_level():
+    # Returns 0 (dark), 1 (dim, for example a night light),
+    # 2 (a lamp) or 3 (bright, for example the main light)
+    level = 0
+    for mode, mode_level in (("high", 1), ("medium", 2), ("low", 3)):
+        set_sensitivity(mode)
+        if light_pin.state:
+            level = mode_level
+        else:
+            break
+    set_sensitivity("high")
+    return level
+
+
+def measure_night_light():
+    samples = []
+    for _ in range(CALIBRATION_SAMPLES):
+        samples.append(read_light_level())
+        sleep(0.5)
+    level = max(set(samples), key=samples.count)
+    print(f"Night light level: {level} (samples {samples})")
+    return level
 
 
 def read_value(path):
@@ -73,6 +132,7 @@ def read_climate():
 
 
 def send_readings(client):
+    global calibrate_requested
     temperature, humidity = None, None
     while True:
         new_temperature, new_humidity = read_climate()
@@ -81,10 +141,12 @@ def send_readings(client):
         reading = {
             "temperature": temperature,
             "humidity": humidity,
-            "motion": int(pir.motion_detected),
-            "light": "light" if light.value else "dark",
+            "light_level": read_light_level(),
             "moonlight": led.is_lit
         }
+        if calibrate_requested:
+            calibrate_requested = False
+            reading["calibrated_level"] = measure_night_light()
         client.publish(STATUS_TOPIC, json.dumps(reading))
         print(reading)
         sleep(2)

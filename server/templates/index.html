@@ -1,73 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OwlMum</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/static/css/style.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
 
-                <div class="text-center mb-4">
-                    <h1 class="mb-1">OwlMum</h1>
-                    <p class="mb-2">A quiet night watcher for your child's room</p>
-                    <a href="/history" class="btn btn-sm btn-outline-light">History</a>
-                    <a href="/logout" class="btn btn-sm btn-outline-light">Log out</a>
+        <div class="text-center mb-4">
+            <h1 class="mb-1">OwlMum</h1>
+            <p class="mb-0">A quiet night watcher for your child's room</p>
+        </div>
+
+        <div id="alerts"></div>
+        <div id="warnings"></div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <!-- Connection Status -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <span class="fs-5 fw-semibold">Device</span>
+                    <span id="connection_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
                 </div>
 
-                <div id="warnings"></div>
+                <!-- Nest Climate -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <span class="fs-5 fw-semibold">Temperature</span>
+                    <span id="temperature" class="fs-5">--</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <span class="fs-5 fw-semibold">Humidity</span>
+                    <span id="humidity" class="fs-5">--</span>
+                </div>
 
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
+                <!-- Moon Watch -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <span class="fs-5 fw-semibold">Moon Watch</span>
+                    <span id="light_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
+                </div>
 
-                        <!-- Connection Status -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                            <span class="fs-5 fw-semibold">Device</span>
-                            <span id="connection_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
-                        </div>
+                <!-- Night light calibration -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div>
+                        <div class="fs-5 fw-semibold">Night light</div>
+                        <small id="night_light_status" class="text-body-secondary">Not set up yet</small>
+                    </div>
+                    <button type="button" class="btn btn-outline-warning" id="calibrate_button">Set up</button>
+                </div>
 
-                        <!-- Nest Climate -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                            <span class="fs-5 fw-semibold">Temperature</span>
-                            <span id="temperature" class="fs-5">--</span>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                            <span class="fs-5 fw-semibold">Humidity</span>
-                            <span id="humidity" class="fs-5">--</span>
-                        </div>
-
-                        <!-- Owl Eyes -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                            <span class="fs-5 fw-semibold">Owl Eyes</span>
-                            <span id="motion_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
-                        </div>
-
-                        <!-- Moon Watch -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                            <span class="fs-5 fw-semibold">Moon Watch</span>
-                            <span id="light_badge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
-                        </div>
-
-                        <!-- Moonlight Control -->
-                        <div class="d-flex justify-content-between align-items-center mt-2">
-                            <label for="moonlight" class="fs-5 fw-semibold mb-0">Moonlight</label>
-                            <div class="form-check form-switch fs-3 mb-0">
-                                <input class="form-check-input mt-0" type="checkbox" role="switch" id="moonlight">
-                            </div>
-                        </div>
-
+                <!-- Moonlight Control -->
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <label for="moonlight" class="fs-5 fw-semibold mb-0">Moonlight</label>
+                    <div class="form-check form-switch fs-3 mb-0">
+                        <input class="form-check-input mt-0" type="checkbox" role="switch" id="moonlight">
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Link to external JS -->
-    <script src="/static/js/main.js"></script>
-</body>
-</html>
+<!-- Calibration modal -->
+<div class="modal fade" id="calibrateModal" tabindex="-1" aria-labelledby="calibrateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="calibrateModalLabel">Set up the night light</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ol class="mb-0">
+                    <li>Go into your child's room.</li>
+                    <li>Turn off the main light.</li>
+                    <li>Turn on only the night light.</li>
+                    <li>Press <strong>Measure</strong> and wait a few seconds.</li>
+                </ol>
+                <p class="mt-3 mb-0">OwlMum will remember how bright the night light is and tell you
+                    when your child turns it on at night.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" id="measure_button">Measure</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/main.js') }}"></script>
+{% endblock scripts %}

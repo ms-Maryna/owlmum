@@ -25,3 +25,25 @@ class Reading(Base):
         default=lambda: datetime.now(UTC),
         index=True
     )
+
+
+class DeviceSetting(Base):
+    __tablename__ = "device_setting"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    device: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
+    night_light_level: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    calibrated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class Alert(Base):
+    __tablename__ = "alert"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    device: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
+    message: Mapped[str] = mapped_column(String(200), nullable=False)
+    datetimestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        index=True
+    )

@@ -1,45 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OwlMum history</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/static/css/style.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container py-5">
-        <div class="text-center mb-4">
-            <h1 class="mb-1">History</h1>
-            <p class="mb-2">The last 100 readings saved in the database, one set every minute</p>
-            <a href="/" class="btn btn-sm btn-outline-light">Back</a>
-            <a href="/logout" class="btn btn-sm btn-outline-light">Log out</a>
-        </div>
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="mb-1">History</h1>
+<p class="mb-4">The newest readings first, saved in the database once a minute.</p>
 
-        {% if readings %}
-        <table class="table table-dark table-striped">
-            <thead>
-                <tr>
-                    <th>Time (UTC)</th>
-                    <th>Device</th>
-                    <th>Sensor</th>
-                    <th>Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for reading in readings %}
-                <tr>
-                    <td>{{ reading.datetimestamp.strftime("%d %b %Y, %H:%M") }}</td>
-                    <td>{{ reading.device }}</td>
-                    <td>{{ reading.name }}</td>
-                    <td>{{ reading.value }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% else %}
-        <p class="text-center">No readings yet. Turn on the device and wait a minute.</p>
-        {% endif %}
-    </div>
-</body>
-</html>
+<h2 class="h4">Night light alerts</h2>
+{% if alerts %}
+<table class="table table-striped mb-5">
+    <thead>
+        <tr>
+            <th>Time (UTC)</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.datetimestamp.strftime("%d %b %Y, %H:%M") }}</td>
+            <td>{{ alert.message }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="mb-5">No alerts yet.</p>
+{% endif %}
+
+<h2 class="h4">Readings</h2>
+{% if readings %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Time (UTC)</th>
+            <th>Device</th>
+            <th>Sensor</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reading in readings %}
+        <tr>
+            <td>{{ reading.datetimestamp.strftime("%d %b %Y, %H:%M") }}</td>
+            <td>{{ reading.device }}</td>
+            <td>{{ reading.name }}</td>
+            <td>
+                {% if reading.name == "light_level" %}
+                    {{ light_labels.get(reading.value | int, reading.value) }} ({{ reading.value | int }})
+                {% else %}
+                    {{ reading.value }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No readings yet. Turn on the device and wait a minute.</p>
+{% endif %}
+{% endblock content %}

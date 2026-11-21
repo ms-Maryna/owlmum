@@ -1,5 +1,6 @@
 const heartBeatRate = 2000;
 let aliveTimestamp = Date.now();
+let waitingForCalibration = false;
 
 document.addEventListener("DOMContentLoaded", () =>{
 	const connectionBadge = document.getElementById("connection_badge");
@@ -9,6 +10,15 @@ document.addEventListener("DOMContentLoaded", () =>{
 		const state = e.target.checked ? "on" : "off";
 		sendEvent(`${e.target.id}-${state}`);
 	});
+
+	document.getElementById("calibrate_button").addEventListener("click", () =>{
+		showModal("calibrateModal");
+	});
+
+	document.getElementById("measure_button").addEventListener("click", () =>{
+		startCalibration();
+	});
+
 	setTimeout(() => checkConnectionTimeout(connectionBadge), heartBeatRate);
 	pollServer();
 });
@@ -49,8 +59,11 @@ function pollServer()
 function showData(data)
 {
 	const connectionBadge = document.getElementById("connection_badge");
-	const motionBadge = document.getElementById("motion_badge");
 	const lightBadge = document.getElementById("light_badge");
+
+	showNightLightStatus(data);
+	showCalibrationResult(data);
+	showAlert(data.latest_alert);
 
 	if(data.device_online)
 	{
@@ -59,8 +72,7 @@ function showData(data)
 	else
 	{
 		updateBadge(connectionBadge, "Offline", "bg-danger", "bg-success", "bg-secondary");
-		updateBadge(motionBadge, "Unknown", "bg-secondary", "bg-success", "bg-danger");
-		updateBadge(lightBadge, "Unknown", "bg-secondary", "bg-warning", "bg-dark");
+		updateBadge(lightBadge, "Unknown", "bg-secondary", "bg-warning", "bg-dark", "bg-info");
 		return;
 	}
 
@@ -69,22 +81,17 @@ function showData(data)
 	document.getElementById("humidity").innerText =
 		data.humidity === null ? "--" : `${data.humidity.toFixed(1)} %`;
 
-	if(data.motion === 1)
+	if(data.light_level === 0)
 	{
-		updateBadge(motionBadge, "Moving", "bg-danger", "bg-success", "bg-secondary");
+		updateBadge(lightBadge, data.light_label, "bg-dark", "bg-warning", "bg-secondary", "bg-info");
+	}
+	else if(data.light_label === "Night light")
+	{
+		updateBadge(lightBadge, data.light_label, "bg-info", "bg-warning", "bg-secondary", "bg-dark");
 	}
 	else
 	{
-		updateBadge(motionBadge, "Still", "bg-success", "bg-danger", "bg-secondary");
-	}
-
-	if(data.light === "light")
-	{
-		updateBadge(lightBadge, "Light on", "bg-warning", "bg-dark", "bg-secondary");
-	}
-	else
-	{
-		updateBadge(lightBadge, "Dark", "bg-dark", "bg-warning", "bg-secondary");
+		updateBadge(lightBadge, data.light_label, "bg-warning", "bg-dark", "bg-secondary", "bg-info");
 	}
 
 	document.getElementById("moonlight").checked = data.moonlight;
@@ -97,6 +104,70 @@ function showData(data)
 		alert.innerText = text;
 		warnings.appendChild(alert);
 	});
+}
+
+function showNightLightStatus(data)
+{
+	const status = document.getElementById("night_light_status");
+	if(data.calibrating)
+	{
+		status.innerText = "Measuring...";
+	}
+	else if(data.night_light_level === null)
+	{
+		status.innerText = "Not set up yet";
+	}
+	else
+	{
+		status.innerText = `Set up, light level ${data.night_light_level} of 3`;
+	}
+}
+
+function showCalibrationResult(data)
+{
+	if(!waitingForCalibration || data.calibrating || data.calibration_result === null)
+	{
+		return;
+	}
+	waitingForCalibration = false;
+	document.getElementById("measure_button").disabled = false;
+	if(data.calibration_result.ok)
+	{
+		showSuccess(data.calibration_result.message);
+	}
+	else
+	{
+		showError(data.calibration_result.message);
+	}
+}
+
+function showAlert(latestAlert)
+{
+	const alerts = document.getElementById("alerts");
+	alerts.innerHTML = "";
+	if(latestAlert === null) return;
+
+	const alertTime = new Date(latestAlert.time);
+	if(Date.now() - alertTime.getTime() > 30 * 60 * 1000) return;
+
+	const alert = document.createElement("div");
+	alert.className = "alert alert-info";
+	alert.innerText = `${latestAlert.message} at ${alertTime.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}`;
+	alerts.appendChild(alert);
+}
+
+async function startCalibration()
+{
+	document.getElementById("measure_button").disabled = true;
+	const response = await fetch("/status=calibrate-start", {method:"POST"});
+	hideModal("calibrateModal");
+	if(!response.ok)
+	{
+		document.getElementById("measure_button").disabled = false;
+		showError(await getErrorMessage(response));
+		return;
+	}
+	waitingForCalibration = true;
 }
 
 function sendEvent(value)
