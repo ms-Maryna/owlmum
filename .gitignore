@@ -11,5 +11,6 @@ server/data/
 server/media/profile_pics/
 mosquitto/config/passwd
 mosquitto/config/passwords
+mosquitto/certs/
 pi_passwd.txt
 *.pem

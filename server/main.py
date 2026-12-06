@@ -20,10 +20,18 @@ async def lifespan(_app: FastAPI):
     os.makedirs("media/profile_pics", exist_ok=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    await mqtt.mqtt_startup()
+    # On a laptop there may be no MQTT broker. The website still runs,
+    # it just shows the device as offline.
+    try:
+        await mqtt.mqtt_startup()
+        mqtt_started = True
+    except OSError as error:
+        print(f"MQTT broker not reachable ({error}). Running without live data.")
+        mqtt_started = False
     yield
     # Shutdown
-    await mqtt.mqtt_shutdown()
+    if mqtt_started:
+        await mqtt.mqtt_shutdown()
     await engine.dispose()
 
 

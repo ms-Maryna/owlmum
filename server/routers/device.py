@@ -15,6 +15,15 @@ from schemas import DevicePair, DeviceResponse, DeviceSettingsUpdate, MoonlightC
 router = APIRouter()
 
 
+def send_command(topic, payload):
+    # If the server is not connected to the MQTT broker, tell the user nicely
+    try:
+        mqtt.publish(topic, payload)
+    except (AttributeError, OSError):
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                            detail="OwlMum cannot reach your device right now. Please try again later.")
+
+
 async def get_my_device(user: models.User, db: AsyncSession) -> models.Device:
     result = await db.execute(select(models.Device).where(models.Device.user_id == user.id))
     device = result.scalars().first()
@@ -66,11 +75,11 @@ async def get_live(current_user: CurrentUser, db: Annotated[AsyncSession, Depend
 @router.post("/calibrate")
 async def calibrate(current_user: CurrentUser, db: Annotated[AsyncSession, Depends(get_db)]):
     device = await get_my_device(current_user, db)
+    send_command(f"commands/{device.name}/calibrate", "start")
     state = device_state(device.name)
     state["calibrating"] = True
     state["calibration_started"] = time.time()
     state["calibration_result"] = None
-    mqtt.publish(f"commands/{device.name}/calibrate", "start")
     return {"status": "measuring"}
 
 
@@ -78,7 +87,7 @@ async def calibrate(current_user: CurrentUser, db: Annotated[AsyncSession, Depen
 async def moonlight(command: MoonlightCommand, current_user: CurrentUser,
                     db: Annotated[AsyncSession, Depends(get_db)]):
     device = await get_my_device(current_user, db)
-    mqtt.publish(f"commands/{device.name}/moonlight", "on" if command.on else "off")
+    send_command(f"commands/{device.name}/moonlight", "on" if command.on else "off")
     return {"status": "sent"}
 
 

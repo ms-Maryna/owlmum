@@ -13,6 +13,8 @@ load_dotenv(Path(__file__).parent / ".env")
 MQTT_HOST = os.environ["MQTT_HOST"]
 MQTT_USER = os.environ["MQTT_USER"]
 MQTT_PASSWORD = os.environ["MQTT_PASSWORD"]
+# 8883 is MQTT over TLS, so the readings are encrypted on the way to the server
+MQTT_PORT = int(os.environ.get("MQTT_PORT", "8883"))
 
 DEVICE_NAME = "owlmum"
 STATUS_TOPIC = f"sensors/{DEVICE_NAME}/status"
@@ -41,8 +43,11 @@ def main():
     client.username_pw_set(MQTT_USER, MQTT_PASSWORD)
     client.on_connect = on_connect
     client.on_message = on_message
+    if MQTT_PORT == 8883:
+        # Checks the server's Let's Encrypt certificate with the Pi's own trusted certificates
+        client.tls_set()
     try:
-        client.connect(MQTT_HOST, 1883)
+        client.connect(MQTT_HOST, MQTT_PORT)
         client.loop_start()
         send_readings(client)
     except KeyboardInterrupt:
