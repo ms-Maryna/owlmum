@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="text-center mt-3 mb-5">
+  <p class="eyebrow">Live demo</p>
+  <h1 class="fw-bold">Explore the live prototype</h1>
+  <p class="text-body-secondary fs-5 mx-auto" style="max-width: 40rem">
+    Create an account and connect your OwlMum device. Live readings become available when the device is online.
+  </p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6 col-lg-3">
+    <div class="content-section p-4 h-100">
+      <div class="step-number">1</div>
+      <h2 class="h5">Create an account</h2>
+      <p class="mb-0 text-body-secondary">Choose a username, enter your email and a password of at least 10 characters.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="content-section p-4 h-100">
+      <div class="step-number">2</div>
+      <h2 class="h5">Fill in your profile</h2>
+      <p class="mb-0 text-body-secondary">Add a photo, your child's name and tell us if you have pets.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="content-section p-4 h-100">
+      <div class="step-number">3</div>
+      <h2 class="h5">Connect the device</h2>
+      <p class="mb-0 text-body-secondary">In Settings, type the device name printed on it. For the demo device it is <strong>owlmum</strong>.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="content-section p-4 h-100">
+      <div class="step-number">4</div>
+      <h2 class="h5">Open the dashboard</h2>
+      <p class="mb-0 text-body-secondary">See the room readings, review nighttime activity and switch the night light on from your phone.</p>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-5">
+  <a href="{{ url_for('register') }}" class="btn btn-owl btn-lg px-5 me-2 mb-2">Create an account</a>
+  <a href="{{ url_for('login') }}" class="btn btn-night btn-lg px-5 mb-2">Log in</a>
+</div>
+{% endblock content %}

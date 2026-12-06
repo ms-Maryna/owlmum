@@ -1,0 +1,132 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="page-intro mt-3 mb-4">
+  <p class="eyebrow mb-1">Settings</p>
+  <h1 class="brand-heading">Device setup<span>Your home. Your routine.</span></h1>
+  <p class="text-body-secondary fs-5 mb-0">Connect your monitor and configure nighttime activity detection.</p>
+</div>
+
+<!-- Step 1: connect -->
+<div class="content-section p-4 mb-4">
+  <div class="d-flex gap-3">
+    <div class="step-number flex-shrink-0">1</div>
+    <div class="flex-grow-1">
+      <h2 class="h4">Connect your device</h2>
+      <p class="text-body-secondary">Type the device name printed on your OwlMum. For the demo device, type <strong>owlmum</strong>.</p>
+      <form id="pairForm" class="row g-2 align-items-center">
+        <div class="col-sm-6">
+          <label for="deviceName" class="visually-hidden">Device name</label>
+          <input type="text" class="form-control form-control-lg" id="deviceName" name="name"
+                 placeholder="owlmum" pattern="[a-z0-9_-]{3,50}" required>
+        </div>
+        <div class="col-sm-auto">
+          <button type="submit" class="btn btn-night btn-lg">Connect</button>
+        </div>
+        <div class="col-12">
+          <small id="pairStatus" class="text-body-secondary">Not connected yet.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Step 2: mode -->
+<div class="content-section p-4 mb-4" id="modeSection">
+  <div class="d-flex gap-3">
+    <div class="step-number flex-shrink-0">2</div>
+    <div class="flex-grow-1">
+      <h2 class="h4">Choose your monitoring mode</h2>
+      <p class="text-body-secondary">Pick the one that fits your home.</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="content-section mode-option p-4 d-block">
+            <input class="form-check-input me-2" type="radio" name="mode" value="motion">
+            
+            <span class="h5 d-block mt-2">Motion mode</span>
+            <span class="d-block">
+              Best if you <strong>do not have pets</strong>. The motion sensor notices when your child
+              sits up or gets out of bed.
+            </span>
+          </label>
+        </div>
+        <div class="col-md-6">
+          <label class="content-section mode-option p-4 d-block">
+            <input class="form-check-input me-2" type="radio" name="mode" value="night_light">
+            
+            <span class="h5 d-block mt-2">Night light mode</span>
+            <span class="d-block">
+              Best if you <strong>have a cat or a dog</strong>. Pets walking around at night would set
+              off a motion sensor, so OwlMum watches for your child turning on their night light instead.
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Step 3a: night light set up -->
+<div class="content-section p-4 mb-4 d-none" id="nightLightSection">
+  <div class="d-flex gap-3">
+    <div class="step-number flex-shrink-0">3</div>
+    <div class="flex-grow-1">
+      <h2 class="h4">Calibrate your night light</h2>
+      <ol class="fs-5">
+        <li>Go into your child's room.</li>
+        <li>Turn off the main light and any lamps.</li>
+        <li>Turn on <strong>only the night light</strong>.</li>
+        <li>Press <strong>Measure light level</strong> and wait about five seconds.</li>
+      </ol>
+      <p class="text-body-secondary">
+        The saved level is the reference for detecting a transition from darkness. Brighter levels are excluded. This does not identify who switched on the light.
+      </p>
+      <div class="table-responsive mb-3"><table class="table"><thead><tr><th>Level</th><th>Meaning</th></tr></thead><tbody><tr><td>0</td><td>Dark</td></tr><tr><td>1</td><td>Dim light</td></tr><tr><td>2</td><td>Lamp light</td></tr><tr><td>3</td><td>Bright light</td></tr></tbody></table><p class="small">Relative brightness categories, not lux measurements.</p></div><div class="d-flex align-items-center gap-3 flex-wrap">
+        <button type="button" class="btn btn-owl btn-lg" id="measureBtn">Measure light level</button>
+        <span id="nightLightStatus" class="text-body-secondary">Not set up yet.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Step 3b: motion tips -->
+<div class="content-section p-4 mb-4 d-none" id="motionSection">
+  <div class="d-flex gap-3">
+    <div class="step-number flex-shrink-0">3</div>
+    <div class="flex-grow-1">
+      <h2 class="h4">Place the motion sensor</h2>
+      <ol class="fs-5 mb-0">
+        <li>Put OwlMum on a shelf about one metre from the bed.</li>
+        <li>Point the white dome at the bed, not at the door or a radiator.</li>
+        <li>Wave your hand in front of it. The dashboard should say <strong>Detected</strong> within two seconds.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- Room comfort -->
+<div class="content-section p-4">
+  <h2 class="h5">Monitoring thresholds</h2>
+  <p class="mb-2">
+    OwlMum warns you when the room is outside <strong>16 to 20 °C</strong> or
+    <strong>30 to 60 % humidity</strong>. These are configured prototype thresholds, not a medical assessment.
+  </p>
+  <p class="mb-0 text-body-secondary">
+    The first time, check the temperature on the dashboard against a room thermometer, so you know
+    the sensor is not too close to a radiator or a window.
+  </p>
+</div>
+
+<!-- Measuring modal -->
+<div class="modal fade" id="measuringModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4 text-center">
+      <div class="spinner-border mx-auto mb-3" role="status"></div>
+      <p class="fs-5 mb-0">Measuring the night light. Please keep it on.</p>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/settings.js') }}"></script>
+{% endblock scripts %}

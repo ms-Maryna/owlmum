@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8 col-lg-6">
+    <div class="content-section p-4 p-md-5">
+      <h1 class="h2 fw-bold mb-1">Create your account</h1>
+      <p class="text-body-secondary mb-4">It takes less than a minute.</p>
+      <form id="registerForm" method="post">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control form-control-lg" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control form-control-lg" id="password" name="password" minlength="10" autocomplete="new-password" required>
+          <div class="form-text">At least 10 characters.</div>
+        </div>
+        <div class="mb-4">
+          <label for="confirmPassword" class="form-label">Confirm password</label>
+          <input type="password" class="form-control form-control-lg" id="confirmPassword" autocomplete="new-password" required>
+          <div id="passwordError" class="text-danger d-none">Passwords do not match.</div>
+        </div>
+        <button type="submit" class="btn btn-owl btn-lg w-100">Create account</button>
+      </form>
+      <p class="mt-4 mb-0 text-center">
+        Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+{% block scripts %}
+<script type="module">
+  import { getErrorMessage, showError, showSuccess } from '/static/js/utils.js';
+
+  const registerForm = document.getElementById('registerForm');
+  const passwordInput = document.getElementById('password');
+  const confirmPasswordInput = document.getElementById('confirmPassword');
+  const passwordError = document.getElementById('passwordError');
+
+  confirmPasswordInput.addEventListener('input', () => {
+    passwordError.classList.toggle('d-none', passwordInput.value === confirmPasswordInput.value);
+  });
+
+  registerForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (passwordInput.value !== confirmPasswordInput.value) {
+      passwordError.classList.remove('d-none');
+      return;
+    }
+    const formData = new FormData(registerForm);
+    const userData = Object.fromEntries(formData.entries());
+    try {
+      const response = await fetch('/api/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData),
+      });
+      if (response.ok) {
+        showSuccess('Your account is ready. Please log in.');
+        document.getElementById('successModal').addEventListener('hidden.bs.modal', () => {
+          window.location.href = '/login';
+        }, { once: true });
+      } else {
+        showError(getErrorMessage(await response.json()));
+      }
+    } catch (error) {
+      showError('Network error. Please check your connection and try again.');
+    }
+  });
+</script>
+{% endblock scripts %}

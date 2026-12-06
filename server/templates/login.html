@@ -1,23 +1,51 @@
 {% extends "layout.html" %}
 {% block content %}
-<div class="mx-auto" style="max-width: 400px;">
-    <h1 class="text-center mb-1">OwlMum</h1>
-    <p class="text-center mb-4">Please log in to see your child's room</p>
-
-    {% if error %}
-    <div class="alert alert-danger">{{ error }}</div>
-    {% endif %}
-
-    <form method="post" action="/login" class="card border-0 p-4">
+<div class="row justify-content-center mt-4">
+  <div class="col-md-7 col-lg-5">
+    <div class="content-section p-4 p-md-5">
+      <h1 class="h2 fw-bold mb-1">Welcome back</h1>
+      <p class="text-body-secondary mb-4">Log in to see your child's room.</p>
+      <form id="loginForm" method="post">
         <div class="mb-3">
-            <label for="username" class="form-label">Username</label>
-            <input type="text" id="username" name="username" class="form-control" required autofocus>
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control form-control-lg" id="email" name="username" autocomplete="email" required>
         </div>
-        <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" id="password" name="password" class="form-control" required>
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control form-control-lg" id="password" name="password" autocomplete="current-password" required>
         </div>
-        <button type="submit" class="btn btn-warning w-100">Log in</button>
-    </form>
+        <button type="submit" class="btn btn-owl btn-lg w-100">Log in</button>
+      </form>
+      <p class="mt-4 mb-0 text-center">
+        New to OwlMum? <a href="{{ url_for('register') }}">Create an account</a>
+      </p>
+    </div>
+  </div>
 </div>
 {% endblock content %}
+{% block scripts %}
+<script type="module">
+  import { getErrorMessage, showError } from '/static/js/utils.js';
+  import { setToken } from '/static/js/auth.js';
+
+  const loginForm = document.getElementById('loginForm');
+
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const formData = new FormData(loginForm);
+    try {
+      // OAuth2PasswordRequestForm expects form data, not JSON
+      const response = await fetch('/api/user/token', { method: 'POST', body: formData });
+      if (response.ok) {
+        const data = await response.json();
+        setToken(data.access_token);
+        window.location.href = '/dashboard';
+      } else {
+        showError(getErrorMessage(await response.json()));
+      }
+    } catch (error) {
+      showError('Network error. Please check your connection and try again.');
+    }
+  });
+</script>
+{% endblock scripts %}

@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="mt-3 mb-4">
+  <p class="eyebrow mb-1">My profile</p>
+  <h1 class="fw-bold">About you and your family</h1>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="content-section p-4 text-center h-100">
+      <img id="profileImage" class="rounded-circle account-img mb-3"
+           src="{{ url_for('static', path='images/default-profile.png') }}" alt="Profile picture">
+      <h2 class="h4 mb-0" id="profileUsername"></h2>
+      
+      <form id="pictureForm">
+        <label for="picture" class="form-label">Change your photo</label>
+        <input class="form-control mb-2" type="file" id="picture" name="picture" accept="image/jpeg,image/png" required>
+        <div class="form-text mb-2">JPG or PNG, up to 2 MB.</div>
+        <button type="submit" class="btn btn-night w-100">Upload photo</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="content-section p-4">
+      <form id="profileForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+          <div class="col-md-6">
+            <label for="full_name" class="form-label">Your name (optional)</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" maxlength="100" placeholder="For example Katie Dunne">
+          </div>
+          <div class="col-md-6">
+            <label for="child_name" class="form-label">Your child's name</label>
+            <input type="text" class="form-control" id="child_name" name="child_name" maxlength="50" placeholder="Shown on the dashboard">
+          </div>
+          <div class="col-md-6">
+            <label for="child_age" class="form-label">Your child's age</label>
+            <input type="number" class="form-control" id="child_age" name="child_age" min="0" max="18">
+          </div>
+          <div class="col-md-6 d-flex align-items-end">
+            <div class="form-check form-switch fs-5">
+              <input class="form-check-input" type="checkbox" role="switch" id="has_pets" name="has_pets">
+              <label class="form-check-label" for="has_pets">We have pets at home</label>
+            </div>
+          </div>
+        </div>
+        <p class="form-text mt-3">If you have pets, we suggest night light mode in Settings.</p>
+        <button type="submit" class="btn btn-owl btn-lg mt-2">Save changes</button>
+      </form>
+    </div>
+
+    <div class="content-section p-4 mt-4 border-danger-subtle">
+      <h2 class="h5 text-danger">Delete account</h2>
+      <p class="mb-3">This removes your profile, your device connection and all saved readings. It cannot be undone.</p>
+      <button type="button" class="btn btn-outline-danger" id="deleteBtn">Delete my account</button>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/account.js') }}"></script>
+{% endblock scripts %}

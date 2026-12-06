@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
-SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./data/owlmum.db"
+SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./data/owlmum_site.db"
 
 engine = create_async_engine(
     SQLALCHEMY_DATABASE_URL,
@@ -11,7 +11,7 @@ engine = create_async_engine(
 AsyncSessionLocal = async_sessionmaker(
     engine,
     class_=AsyncSession,
-    expire_on_commit=False
+    expire_on_commit=False,
 )
 
 
