@@ -118,7 +118,7 @@ and I sent the access code to the lecturer so he could collect it.
 ## Safe temperature and humidity
 
 I found the recommended limits for the bedroom. They are explained in
-[nest-climate.md](nest-climate.md).
+[nest-climate.md](../02-hardware/nest-climate.md).
 
 ## References
 

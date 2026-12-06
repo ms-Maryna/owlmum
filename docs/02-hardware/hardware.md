@@ -16,7 +16,7 @@ I ordered the rest of the parts from The Pi Hut.
 | DHT22 Temperature and Humidity Sensor | Nest Climate |
 | Photo Transistor Light Sensor | Moon Watch |
 | Ultra Bright white LEDs | Moonlight |
-| Mini Piezo Buzzer | Hoot |
+| Mini Piezo Buzzer | Hoot (removed, see the concept) |
 | Full Size Breadboard | Building the circuit without soldering |
 | Resistor Kit | Resistors for the LED and the light sensor |
 | Female/Male jumper wires | Connecting the Pi to the breadboard |
@@ -57,6 +57,7 @@ with the first pin on the Pi.
 
 ## Wiring diagram
 
-I will add a Fritzing diagram of the circuit to the doc/fritzing folder
-once the circuit is built and tested. Adafruit publishes a Fritzing part
-for the T-Cobbler Plus, so I can use it in the diagram.
+The pin for every part is listed in [wiring.md](wiring.md). The
+Fritzing diagram of the full circuit goes in the `fritzing` folder next
+to this file. Adafruit publishes a Fritzing part for the T-Cobbler Plus,
+so I can use it in the diagram.

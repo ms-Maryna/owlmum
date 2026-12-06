@@ -1,5 +1,11 @@
 # Concept
 
+> This is the concept I wrote in October 2026. Some parts changed while I
+> built the project: MQTT replaced PubNub, the History page and the
+> wake up count replaced the Morning Report, and Night light mode was
+> added for homes with pets. Every change and the reason for it is in
+> [decisions.md](../07-development-log/decisions.md).
+
 ## Why an owl
 
 Owls are awake at night, they can see in the dark and they move almost

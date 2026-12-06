@@ -24,9 +24,9 @@ through the resistor to ground. This raises the voltage on GPIO17, and
 the Pi reads it as high. In the dark almost no current flows, the
 resistor pulls GPIO17 down to ground and the Pi reads it as low.
 
-![The phototransistor and resistor on the breadboard](images/light-circuit.jpg)
+![The phototransistor and resistor on the breadboard](../images/light-circuit.jpg)
 
-I ran `device/light_test.py`. It reads GPIO17 with gpiozero's
+I ran `device/tests/light_test.py`. It reads GPIO17 with gpiozero's
 `DigitalInputDevice` once a second for ten seconds and prints "Light"
 or "Dark".
 
@@ -61,7 +61,7 @@ small resistor the sensor needs a lot of light before the voltage on
 GPIO17 is high enough for the Pi to read it as high. A torch is bright
 enough, but a ceiling lamp at night is not.
 
-![Terminal output with the torch on and with the sensor covered](images/light-test-output.png)
+![Terminal output with the torch on and with the sensor covered](../images/light-test-output.png)
 
 ## What this means for OwlMum
 
