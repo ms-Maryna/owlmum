@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mt-3 mb-4 gap-2">
+  <div>
+    <p class="eyebrow mb-1" id="modeLabel">Dashboard</p>
+    <h1 class="fw-bold mb-0" id="greeting">Room overview</h1>
+  </div>
+  <span id="connectionBadge" class="badge bg-secondary fs-6 rounded-pill px-3 py-2">Waiting...</span>
+</div>
+
+<div id="noDevice" class="content-section p-5 text-center d-none">
+  <h2 class="h4">Connect your OwlMum first</h2>
+  <p class="text-body-secondary">Go to Settings and type the name of your device.</p>
+  <a href="{{ url_for('settings') }}" class="btn btn-owl">Open Settings</a>
+</div>
+
+<div id="dashboard" class="d-none">
+  <div id="alerts"></div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="content-section stat-card wake-count">
+        <p class="stat-label mb-1">Nighttime activity (12h)</p>
+        <p class="stat-value mb-0" id="wakeCount">0</p>
+        <small id="lastWake">No activity recorded</small>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="content-section stat-card">
+        <p class="stat-label mb-1">Temperature</p>
+        <p class="stat-value mb-0" id="temperature">--</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="content-section stat-card">
+        <p class="stat-label mb-1">Humidity</p>
+        <p class="stat-value mb-0" id="humidity">--</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="content-section stat-card">
+        <p class="stat-label mb-1" id="sensorLabel">Ambient light</p>
+        <p class="stat-value mb-0" id="sensorValue">--</p>
+        <small class="text-body-secondary" id="sensorHint"></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4"><div class="col-md-6 col-lg-3"><div class="content-section stat-card"><p class="stat-label">Motion</p><p class="stat-value" id="motionValue">--</p></div></div></div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="content-section p-4 h-100">
+        <h2 class="h5 mb-3">Night light control</h2>
+        <div class="d-flex justify-content-between align-items-center">
+          <label for="moonlight" class="mb-0">Turn the soft light in the room on or off</label>
+          <div class="form-check form-switch fs-3 mb-0">
+            <input class="form-check-input mt-0" type="checkbox" role="switch" id="moonlight">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-section p-4 h-100">
+        <h2 class="h5 mb-3">Recent activity</h2>
+        <ul class="list-unstyled mb-0" id="wakeList"><li class="text-body-secondary">No activity recorded</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+{% endblock scripts %}

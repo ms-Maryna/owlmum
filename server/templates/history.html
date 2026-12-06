@@ -1,59 +1,11 @@
 {% extends "layout.html" %}
 {% block content %}
-<h1 class="mb-1">History</h1>
-<p class="mb-4">The newest readings first, saved in the database once a minute.</p>
-
-<h2 class="h4">Night light alerts</h2>
-{% if alerts %}
-<table class="table table-striped mb-5">
-    <thead>
-        <tr>
-            <th>Time (UTC)</th>
-            <th>Message</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for alert in alerts %}
-        <tr>
-            <td>{{ alert.datetimestamp.strftime("%d %b %Y, %H:%M") }}</td>
-            <td>{{ alert.message }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% else %}
-<p class="mb-5">No alerts yet.</p>
-{% endif %}
-
-<h2 class="h4">Readings</h2>
-{% if readings %}
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Time (UTC)</th>
-            <th>Device</th>
-            <th>Sensor</th>
-            <th>Value</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for reading in readings %}
-        <tr>
-            <td>{{ reading.datetimestamp.strftime("%d %b %Y, %H:%M") }}</td>
-            <td>{{ reading.device }}</td>
-            <td>{{ reading.name }}</td>
-            <td>
-                {% if reading.name == "light_level" %}
-                    {{ light_labels.get(reading.value | int, reading.value) }} ({{ reading.value | int }})
-                {% else %}
-                    {{ reading.value }}
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% else %}
-<p>No readings yet. Turn on the device and wait a minute.</p>
-{% endif %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div><p class="eyebrow mb-1">History</p><h1 class="fw-bold">Daily room overview</h1><p class="text-body-secondary mb-0">Explore room conditions and nighttime activity on any recorded day.</p></div>
+  <div><label for="historyDate" class="form-label">Select date</label><input id="historyDate" type="date" class="form-control"></div>
+</div>
+<p id="historyStatus" role="status" class="text-body-secondary"></p>
+<div class="row g-3" id="dailyCharts"></div>
+<div class="content-section p-4 mt-4"><h2 class="h5">Nighttime activity</h2><p class="text-body-secondary small">Potential wake-up events recorded by the selected monitoring mode. These do not confirm that your child was awake.</p><ul id="dailyEvents" class="list-unstyled mb-0"></ul></div>
 {% endblock content %}
+{% block scripts %}<script type="module" src="/static/js/history.js"></script>{% endblock scripts %}

@@ -1,19 +1,15 @@
-# Secrets
 .env
-mosquitto/config/passwd
-
-# Database
-*.db
-data/
-
-# Python-generated files
+.env.*
+!.env.example
+.venv/
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-.python-version
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+server/data/
+server/media/profile_pics/
+mosquitto/config/passwd
+mosquitto/config/passwords
+pi_passwd.txt
+*.pem

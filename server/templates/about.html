@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row g-5 align-items-center mt-2">
+  <div class="col-lg-7">
+    <p class="eyebrow">About us</p>
+    <h1 class="brand-heading">Inspired by a mother owl.<span>Designed for families.</span></h1>
+    <p class="story-lead">
+      A mother owl stays awake at night. She can see in the dark, and she watches over her nest
+      without disturbing it. OwlMum was built to do the same for a sleeping child.
+    </p>
+    <div class="story-panel">
+    <h2 class="h5">Privacy by design</h2>
+    <p>
+      Many products for parents put a camera in the child's bedroom. We wanted to give parents
+      peace of mind without taking away a child's privacy. So OwlMum has no camera and no
+      microphone. It only tells you what you need to know: potential nighttime activity and room conditions.
+    </p>
+    <p>
+      The name comes from the mother owl, but OwlMum is for every parent, mum or dad.
+    </p>
+    <div class="brand-quote">Watching the room, never the child.</div>
+    </div>
+  </div>
+  <div class="col-lg-5 text-center">
+    <figure class="product-frame">
+    <img src="{{ url_for('static', path='images/owlmum-owl.jpg') }}" alt="Retouched photograph of the OwlMum prototype" class="about-photo img-fluid">
+    <figcaption>OwlMum <span>Smart Night Monitor</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="row g-4 mt-4">
+  <div class="col-md-4">
+    <div class="content-section p-4 h-100">
+      <h2 class="h5">Our promise</h2>
+      <p class="mb-0">No video or audio is recorded by the monitor.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="content-section p-4 h-100">
+      <h2 class="h5">Designed for everyone</h2>
+      <p class="mb-0">Large buttons, plain words and settings that adapt to your home, your night light and your pets.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="content-section p-4 h-100">
+      <h2 class="h5">Room comfort</h2>
+      <p class="mb-0">OwlMum helps you keep track of temperature and humidity throughout the night.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content-section p-4 mt-4">
+  <h2 class="h5">Who made OwlMum</h2>
+  <p class="mb-0">
+    OwlMum is the individual IoT project of Maryna Hordiienko, a third-year Computing in
+    Software Development student at Dundalk Institute of Technology. It runs on a Raspberry Pi
+    with four sensors, talks to a FastAPI server on AWS over MQTT, and is still a prototype.
+  </p>
+</div>
+{% endblock content %}

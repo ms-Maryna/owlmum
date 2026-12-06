@@ -1,4 +1,4 @@
-from gpiozero import LED, Device
+from gpiozero import LED, Device, MotionSensor
 from time import sleep
 from pathlib import Path
 import json
@@ -28,6 +28,7 @@ SETTLE_TIME = 0.01
 CALIBRATION_SAMPLES = 6
 
 led = LED(26)
+pir = MotionSensor(23)
 light_pin = Device.pin_factory.pin(LIGHT_PIN)
 sensitivity_pin = Device.pin_factory.pin(SENSITIVITY_PIN)
 light_pin.function = "input"
@@ -51,6 +52,7 @@ def main():
         client.loop_stop()
         client.disconnect()
         led.close()
+        pir.close()
         light_pin.close()
         sensitivity_pin.close()
 
@@ -141,6 +143,7 @@ def send_readings(client):
         reading = {
             "temperature": temperature,
             "humidity": humidity,
+            "motion": int(pir.motion_detected),
             "light_level": read_light_level(),
             "moonlight": led.is_lit
         }

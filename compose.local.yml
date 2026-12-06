@@ -1,0 +1,14 @@
+# Local-only MQTT broker. Do not use this configuration on AWS.
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:1883:1883"
+    env_file: .env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mosquitto_passwd -b -c /tmp/owlmum-passwd "$$MQTT_USER" "$$MQTT_PASSWORD"
+        chmod 644 /tmp/owlmum-passwd
+        printf 'listener 1883\nallow_anonymous false\npassword_file /tmp/owlmum-passwd\n' > /tmp/owlmum-local.conf
+        exec mosquitto -c /tmp/owlmum-local.conf

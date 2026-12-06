@@ -2,7 +2,7 @@ services:
   fastapi_app:
     build: ./server
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       - mosquitto
     env_file:
@@ -11,6 +11,7 @@ services:
       - MQTT_HOST=mosquitto
     volumes:
       - owlmum_data:/app/data
+      - owlmum_media:/app/media
     restart: unless-stopped
 
   mosquitto:
@@ -24,4 +25,5 @@ services:
 
 volumes:
   owlmum_data:
+  owlmum_media:
   mosquitto_data:
