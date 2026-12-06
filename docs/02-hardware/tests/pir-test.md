@@ -17,7 +17,7 @@ three Female/Male wires:
 | OUT | #23 (GPIO23) | 8 |
 | GND | GND | 7 |
 
-I ran `device/pir_test.py`. It checks the sensor once a second for
+I ran `device/tests/pir_test.py`. It checks the sensor once a second for
 twenty seconds and prints "Motion detected" or "No motion".
 
 ## First run
@@ -44,7 +44,7 @@ mean there was a problem with the wiring or the sensor itself. If it
 printed "No motion", it would mean the sensor and the code work and the
 first run was just the sensor doing its job.
 
-![The PIR sensor covered with a plastic tub](images/pir-covered.jpg)
+![The PIR sensor covered with a plastic tub](../images/pir-covered.jpg)
 
 ## Result
 
@@ -52,7 +52,7 @@ With the sensor covered, every line said "No motion". When I took the
 cover off and waved my hand in front of it, it said "Motion detected"
 again. This shows that the wiring, GPIO23 and the code are all working.
 
-![Terminal output before and after covering the sensor](images/pir-test-output.png)
+![Terminal output before and after covering the sensor](../images/pir-test-output.png)
 
 ## What this means for OwlMum
 

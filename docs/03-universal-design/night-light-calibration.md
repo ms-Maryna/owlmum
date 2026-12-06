@@ -2,6 +2,11 @@
 
 Date: 21 November 2026
 
+> Update, December 2026: the motion sensor is back as an option. Families
+> without pets choose Motion mode, families with a cat or a dog choose
+> Night light mode. The reasons are in
+> [decisions.md](../07-development-log/decisions.md).
+
 ## Why I changed the design
 
 My main persona is a mother with two children and a cat. The cat can
@@ -76,12 +81,13 @@ The website sends the command over MQTT on the topic
 `commands/owlmum/calibrate`, the same way it sends the Moonlight
 command. The Pi measures the light and adds `calibrated_level` to its
 next message on `sensors/owlmum/status`. The server saves the level in
-the `device_setting` table and every alert in the `alert` table.
+the `night_light_level` column of the `device` table, and every wake up
+in the `wake_event` table.
 
 ## Known limitations
 
 - The light is measured in four levels, not as an exact value.
 - The levels depend on the distance between the sensor and the lamp, so
   the parent should set it up again if the sensor or the lamp is moved.
-- Alerts appear on the dashboard and on the History page. Push
+- Wake ups appear on the dashboard and on the History page. Push
   notifications to the parent's phone are not added yet.

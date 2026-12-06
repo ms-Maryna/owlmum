@@ -39,28 +39,28 @@ I created a free AWS account. The free plan only allows one region, and
 mine is Europe (Stockholm), so I could not use Ireland like the
 lecturer. For this project it makes no real difference.
 
-![AWS only allows the Stockholm region on the free plan](images/cloud/01-region-stockholm.png)
+![AWS only allows the Stockholm region on the free plan](images/01-region-stockholm.png)
 
 I launched an EC2 instance called `owlmum-server`. AWS suggested Ubuntu
 26.04, but I chose Ubuntu Server 24.04 LTS because it is older and
 better tested, and Docker supports it without problems.
 
-![Choosing Ubuntu Server 24.04 LTS](images/cloud/02-ubuntu-24-04.png)
+![Choosing Ubuntu Server 24.04 LTS](images/02-ubuntu-24-04.png)
 
 The instance type is t3.micro, which is free tier eligible. For logging
 in I created a new key pair of type ED25519, the same kind of key the
 lecturer showed us for the Raspberry Pi. AWS keeps only the public half
 and I keep the private half on my laptop.
 
-![Creating an ED25519 key pair](images/cloud/03-key-pair-ed25519.png)
+![Creating an ED25519 key pair](images/03-key-pair-ed25519.png)
 
 In the firewall (security group) I allowed SSH, HTTP and HTTPS. I
 raised the disk from 8 GB to 20 GB, because Docker images and builds
 fill 8 GB quickly. The free tier covers up to 30 GB.
 
-![Network settings and storage](images/cloud/04-network-and-storage.png)
+![Network settings and storage](images/04-network-and-storage.png)
 
-![The instance was launched](images/cloud/05-instance-launched.png)
+![The instance was launched](images/05-instance-launched.png)
 
 ## 2. A fixed IP address
 
@@ -68,7 +68,7 @@ A normal EC2 address changes every time the instance stops, which would
 break the domain later. I allocated an Elastic IP, `51.20.148.250`, and
 attached it to `owlmum-server`.
 
-![The Elastic IP attached to the instance](images/cloud/06-elastic-ip.png)
+![The Elastic IP attached to the instance](images/06-elastic-ip.png)
 
 ## 3. Connecting with SSH
 
@@ -86,7 +86,7 @@ Host owlmum-server
 After that `ssh owlmum-server` logged me in with the key and no
 password.
 
-![Logged in to the server](images/cloud/07-ssh-connected.png)
+![Logged in to the server](images/07-ssh-connected.png)
 
 SSH is open to any address so that I can log in from home and from the
 college hotspot. This is acceptable because Ubuntu on AWS only accepts
@@ -121,7 +121,7 @@ GitHub as a deploy key. A deploy key works for one repository only, and
 I did not give it write access, so the server can download the code but
 can never change it.
 
-![The read-only deploy key on GitHub](images/cloud/08-deploy-key.png)
+![The read-only deploy key on GitHub](images/08-deploy-key.png)
 
 Then `git clone git@github.com:ms-Maryna/owlmum.git` downloaded the
 project.
@@ -139,7 +139,7 @@ None of these values are in the code or on GitHub.
 I added two inbound rules to the security group: port 8000 for the web
 app while I test it, and port 1883 so the Pi can reach Mosquitto.
 
-![The final inbound rules](images/cloud/09-security-group.png)
+![The final inbound rules](images/09-security-group.png)
 
 ## 8. Starting the containers
 
@@ -174,7 +174,7 @@ database.
 At `http://51.20.148.250:8000` the dashboard loaded from AWS. The
 device shows as Offline because the Pi was not connected yet.
 
-![The dashboard running on AWS](images/cloud/10-dashboard-on-aws.png)
+![The dashboard running on AWS](images/10-dashboard-on-aws.png)
 
 ## 9. The domain
 
@@ -183,9 +183,9 @@ for DNS, so I did the same. The cheapest names with a fair price were
 `owlmum.uk` and `owlmum.online`. I chose `owlmum.online` for $4.99 for
 the first year, the same ending the lecturer used.
 
-![Searching for a domain on Cloudflare](images/cloud/11-domain-search.png)
+![Searching for a domain on Cloudflare](images/11-domain-search.png)
 
-![Buying owlmum.online](images/cloud/12-domain-checkout.png)
+![Buying owlmum.online](images/12-domain-checkout.png)
 
 Cloudflare switches automatic renewal on by default, and the domain
 would renew at $27.70 a year, so it should stay off once the project
@@ -204,9 +204,9 @@ Cloudflare. The third gives the Pi a name for Mosquitto. It has to be
 DNS only, because Cloudflare's proxy only passes web traffic and would
 block MQTT.
 
-![The A record for owlmum.online](images/cloud/13-dns-a-record.png)
+![The A record for owlmum.online](images/13-dns-a-record.png)
 
-![The DNS only record for mqtt.owlmum.online](images/cloud/14-dns-mqtt-record.png)
+![The DNS only record for mqtt.owlmum.online](images/14-dns-mqtt-record.png)
 
 ## 10. Nginx in front of the app
 
@@ -237,16 +237,20 @@ server {
 Until the server has its own certificate, I set Cloudflare's SSL mode to
 Flexible, the same temporary step the lecturer took in class.
 
-![Cloudflare SSL set to Flexible for now](images/cloud/15-cloudflare-flexible.png)
+![Cloudflare SSL set to Flexible for now](images/15-cloudflare-flexible.png)
 
 ## Result
 
 OwlMum now opens at https://owlmum.online, served from AWS through
 Cloudflare, Nginx and Docker.
 
-![OwlMum on its own domain](images/cloud/16-owlmum-online.png)
+![OwlMum on its own domain](images/16-owlmum-online.png)
 
 ## What is still left
+
+> Update, 6 December 2026: HTTPS to the server and MQTT over TLS are
+> done, see [tls.md](tls.md). Port 8000 is closed and the app is bound to
+> 127.0.0.1. The Pi is connected with `device/owlmum_device.py`.
 
 - Get a Let's Encrypt certificate with Certbot and switch Cloudflare to
   Full (strict), so the traffic between Cloudflare and the server is

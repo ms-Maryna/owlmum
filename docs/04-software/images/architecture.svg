@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="Inter, DejaVu Sans, sans-serif">
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7a56"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97a3"/></marker>
+<symbol id="lock" viewBox="0 0 20 24"><path d="M5 10 V7 a5 5 0 0 1 10 0 V10" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="10" width="16" height="13" rx="2.5" fill="currentColor"/><circle cx="10" cy="16" r="2" fill="#fff"/></symbol>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2a38" flood-opacity="0.08"/></filter>
+</defs>
+<rect width="1600" height="1080" fill="#f6f4ef"/>
+<text x="30" y="52" font-size="30" font-weight="700" fill="#1b2a38">OwlMum system architecture</text>
+<text x="30" y="82" font-size="16" fill="#52636b">How data moves from the child's bedroom to the parent, and how it is protected in transit and at rest</text>
+<rect x="30" y="110" width="410" height="330" rx="18" fill="#eaf0ea" stroke="#b9cbbd" stroke-width="1.5"/>
+<text x="50" y="140" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">CHILD'S BEDROOM</text>
+<rect x="30" y="600" width="410" height="210" rx="18" fill="#f3eee6" stroke="#d8ccb8" stroke-width="1.5"/>
+<text x="50" y="630" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">PARENT</text>
+<rect x="880" y="110" width="690" height="830" rx="18" fill="#edf1f5" stroke="#a9b8c6" stroke-width="1.5"/>
+<text x="900" y="140" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">AWS EC2  ·  eu-north-1 (Stockholm)</text>
+<text x="900" y="162" font-size="13" fill="#52636b">Ubuntu 24.04 · Elastic IP · Security Group open: SSH 22 (key only), 80, 443, 8883</text>
+<rect x="905" y="180" width="640" height="460" rx="18" fill="#f9fbfc" stroke="#b8c5d0" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="925" y="210" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">DOCKER COMPOSE</text>
+<g filter="url(#sh)"><rect x="60" y="160" width="350" height="245" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="60" y="174" width="4" height="217" rx="2" fill="#2f7a56"/>
+<text x="80" y="190" font-size="17" font-weight="700" fill="#1b2a38">Raspberry Pi 400</text>
+<text x="80" y="214" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">owlmum_device.py</tspan><tspan dx="6" fill="#52636b">with paho-mqtt</tspan></text>
+<text x="80" y="235" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">DHT22</tspan><tspan dx="6" fill="#52636b">temperature, humidity · GPIO4</tspan></text>
+<text x="80" y="256" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">HC-SR501 PIR</tspan><tspan dx="6" fill="#52636b">motion · GPIO23</tspan></text>
+<text x="80" y="277" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">Phototransistor</tspan><tspan dx="6" fill="#52636b">light level 0 to 3</tspan></text>
+<text x="80" y="298" font-size="13.5" fill="#52636b">   GPIO17, plus 10k switched by GPIO22</text>
+<text x="80" y="319" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">Moonlight LED</tspan><tspan dx="6" fill="#52636b">GPIO26</tspan></text>
+<text x="80" y="340" font-size="13.5" fill="#52636b">Publishes a JSON status every 2 s</text>
+<text x="80" y="361" font-size="13.5" fill="#52636b">Password in device/.env, not in git</text>
+<g filter="url(#sh)"><rect x="60" y="650" width="350" height="130" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="60" y="664" width="4" height="102" rx="2" fill="#a76b43"/>
+<text x="80" y="680" font-size="17" font-weight="700" fill="#1b2a38">Phone or browser</text>
+<text x="80" y="704" font-size="13.5" fill="#52636b">https://owlmum.online</text>
+<text x="80" y="725" font-size="13.5" fill="#52636b">Login gives a JWT, sent with every</text>
+<text x="80" y="746" font-size="13.5" fill="#52636b">API request</text>
+<g filter="url(#sh)"><rect x="510" y="640" width="300" height="170" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="510" y="654" width="4" height="142" rx="2" fill="#e08a2e"/>
+<text x="530" y="670" font-size="17" font-weight="700" fill="#1b2a38">Cloudflare</text>
+<text x="530" y="694" font-size="13.5" fill="#52636b">DNS and HTTPS for owlmum.online</text>
+<text x="530" y="715" font-size="13.5" fill="#52636b">Always Use HTTPS, TLS 1.2 or newer</text>
+<text x="530" y="736" font-size="13.5" fill="#52636b">SSL mode Full (strict)</text>
+<text x="530" y="757" font-size="13.5" fill="#52636b">mqtt.owlmum.online is DNS only</text>
+<g filter="url(#sh)"><rect x="930" y="230" width="270" height="200" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="930" y="244" width="4" height="172" rx="2" fill="#2f7a56"/>
+<text x="950" y="260" font-size="17" font-weight="700" fill="#1b2a38">Eclipse Mosquitto 2</text>
+<text x="950" y="284" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">8883</tspan><tspan dx="6" fill="#52636b">TLS, Let's Encrypt cert</tspan></text>
+<text x="950" y="305" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">1883</tspan><tspan dx="6" fill="#52636b">Docker network only</tspan></text>
+<text x="950" y="326" font-size="13.5" fill="#52636b">allow_anonymous false</text>
+<text x="950" y="347" font-size="13.5" fill="#52636b">Password file + ACL:</text>
+<text x="950" y="368" font-size="13.5" fill="#52636b">each user only its own topics</text>
+<g filter="url(#sh)"><rect x="1250" y="230" width="270" height="215" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="1250" y="244" width="4" height="187" rx="2" fill="#1b2a38"/>
+<text x="1270" y="260" font-size="17" font-weight="700" fill="#1b2a38">FastAPI app</text>
+<text x="1270" y="284" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">Uvicorn</tspan><tspan dx="6" fill="#52636b">port 8000, published</tspan></text>
+<text x="1270" y="305" font-size="13.5" fill="#52636b">on 127.0.0.1 only (not public)</text>
+<text x="1270" y="326" font-size="13.5" fill="#52636b">JWT HS256, 60 min, needed by all</text>
+<text x="1270" y="347" font-size="13.5" fill="#52636b">/api routes but sign up and log in</text>
+<text x="1270" y="368" font-size="13.5" fill="#52636b">Argon2id password hashes</text>
+<text x="1270" y="389" font-size="13.5" fill="#52636b">Secrets in .env (git ignores it)</text>
+<g filter="url(#sh)"><rect x="1250" y="495" width="270" height="130" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="1250" y="509" width="4" height="102" rx="2" fill="#477c8b"/>
+<text x="1270" y="525" font-size="17" font-weight="700" fill="#1b2a38">SQLite database</text>
+<text x="1270" y="549" font-size="13.5" fill="#52636b">user · device · reading</text>
+<text x="1270" y="570" font-size="13.5" fill="#52636b">wake_event</text>
+<text x="1270" y="591" font-size="13.5" fill="#52636b">Docker volume owlmum_data</text>
+<text x="1270" y="612" font-size="13.5" fill="#52636b">No network port at all</text>
+<g filter="url(#sh)"><rect x="930" y="670" width="270" height="140" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="930" y="684" width="4" height="112" rx="2" fill="#1b2a38"/>
+<text x="950" y="700" font-size="17" font-weight="700" fill="#1b2a38">Nginx (on the host)</text>
+<text x="950" y="724" font-size="13.5" fill="#1b2a38"><tspan font-weight="600">443</tspan><tspan dx="6" fill="#52636b">Let's Encrypt certificate</tspan></text>
+<text x="950" y="745" font-size="13.5" fill="#52636b">Certbot renews automatically</text>
+<text x="950" y="766" font-size="13.5" fill="#52636b">Reverse proxy to 127.0.0.1:8000</text>
+<g filter="url(#sh)"><rect x="930" y="460" width="270" height="155" rx="12" fill="#ffffff" stroke="#d3dbe0"/></g>
+<rect x="930" y="474" width="4" height="127" rx="2" fill="#a28739"/>
+<text x="950" y="490" font-size="17" font-weight="700" fill="#1b2a38">Processing (MLO3)</text>
+<text x="950" y="514" font-size="13.5" fill="#52636b">Wake ups: motion, or the night light,</text>
+<text x="950" y="535" font-size="13.5" fill="#52636b">at most one per 10 minutes</text>
+<text x="950" y="556" font-size="13.5" fill="#52636b">Warnings: outside 16 to 20 °C</text>
+<text x="950" y="577" font-size="13.5" fill="#52636b">or 30 to 60 % humidity</text>
+<text x="950" y="598" font-size="13.5" fill="#52636b">A reading saved every 60 s for History</text>
+<rect x="905" y="840" width="640" height="78" rx="12" fill="#1b2a38"/>
+<use href="#lock" x="925" y="857" width="22" height="26.4" style="color:#9fd3b5"/>
+<text x="962" y="870" font-size="16" font-weight="700" fill="#ffffff">EBS root volume · encrypted at rest (AES-256, AWS KMS)</text>
+<text x="962" y="895" font-size="13.5" fill="#c9d5df">Holds Ubuntu, the Docker volumes, the SQLite database, certificates and .env</text>
+<use href="#lock" x="1488" y="510" width="18" height="21.599999999999998" style="color:#477c8b"/>
+<polyline points="410,290 926,290" fill="none" stroke="#2f7a56" stroke-width="2.6" marker-end="url(#ag)"/>
+<use href="#lock" x="540" y="250" width="16" height="19.2" style="color:#2f7a56"/>
+<text x="678" y="265" font-size="13" font-weight="600" fill="#2f7a56" text-anchor="middle">MQTT over TLS 1.3 · port 8883</text>
+<text x="668" y="312" font-size="13" font-weight="400" fill="#52636b" text-anchor="middle">sensors/owlmum/status</text>
+<circle cx="470" cy="290" r="12" fill="#1b2a38"/><text x="470" y="294.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<polyline points="930,380 414,380" fill="none" stroke="#2f7a56" stroke-width="2.6" marker-end="url(#ag)"/>
+<text x="668" y="370" font-size="13" font-weight="400" fill="#52636b" text-anchor="middle">commands/owlmum/moonlight and /calibrate</text>
+<circle cx="470" cy="380" r="12" fill="#1b2a38"/><text x="470" y="384.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<polyline points="1200,330 1246,330" fill="none" stroke="#8a97a3" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#ay)" marker-start="url(#ay)"/>
+<text x="1225" y="320" font-size="12" font-weight="600" fill="#8a97a3" text-anchor="middle">1883</text>
+<circle cx="1225" cy="352" r="12" fill="#1b2a38"/><text x="1225" y="356.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<polyline points="1385,449 1385,491" fill="none" stroke="#8a97a3" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#ay)" marker-start="url(#ay)"/>
+<circle cx="1412" cy="470" r="12" fill="#1b2a38"/><text x="1412" y="474.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<polyline points="410,715 506,715" fill="none" stroke="#2f7a56" stroke-width="2.6" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<use href="#lock" x="427" y="731" width="13" height="15.6" style="color:#2f7a56"/>
+<text x="445" y="742" font-size="12" font-weight="600" fill="#2f7a56" text-anchor="start">HTTPS</text>
+<polyline points="810,740 926,740" fill="none" stroke="#2f7a56" stroke-width="2.6" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<use href="#lock" x="860" y="700" width="16" height="19.2" style="color:#2f7a56"/>
+<text x="868" y="765" font-size="12" font-weight="600" fill="#2f7a56" text-anchor="middle">HTTPS</text>
+<text x="868" y="782" font-size="12" font-weight="600" fill="#2f7a56" text-anchor="middle">Full (strict)</text>
+<circle cx="458" cy="690" r="12" fill="#1b2a38"/><text x="458" y="694.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1220" y="655" font-size="11.5" font-weight="600" fill="#8a97a3" text-anchor="end">HTTP, not encrypted</text>
+<polyline points="1200,740 1226,740 1226,400 1246,400" fill="none" stroke="#8a97a3" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#ay)" marker-start="url(#ay)"/>
+<rect x="30" y="850" width="830" height="200" rx="16" fill="#ffffff" stroke="#d3dbe0"/>
+<text x="50" y="882" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">DATA FLOW</text>
+<circle cx="62" cy="907" r="12" fill="#1b2a38"/><text x="62" y="911.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="84" y="912" font-size="14" fill="#1b2a38">The Pi publishes the sensor readings to Mosquitto over TLS.</text>
+<circle cx="62" cy="933" r="12" fill="#1b2a38"/><text x="62" y="937.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="84" y="938" font-size="14" fill="#1b2a38">Mosquitto checks the password and the ACL and passes them to FastAPI.</text>
+<circle cx="62" cy="959" r="12" fill="#1b2a38"/><text x="62" y="963.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="84" y="964" font-size="14" fill="#1b2a38">FastAPI keeps the live state, detects wake ups and saves a reading every 60 s.</text>
+<circle cx="62" cy="985" r="12" fill="#1b2a38"/><text x="62" y="989.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="84" y="990" font-size="14" fill="#1b2a38">The parent logs in over HTTPS. Nginx passes it to FastAPI over local HTTP.</text>
+<circle cx="62" cy="1011" r="12" fill="#1b2a38"/><text x="62" y="1015.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="84" y="1016" font-size="14" fill="#1b2a38">Moonlight or Measure: FastAPI publishes a command and the Pi reacts.</text>
+<text x="615" y="882" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1b2a38">KEY</text>
+<line x1="615" y1="912" x2="655" y2="912" stroke="#2f7a56" stroke-width="2.6"/>
+<text x="665" y="917" font-size="13.5" fill="#1b2a38">Encrypted (TLS)</text>
+<line x1="615" y1="946" x2="655" y2="946" stroke="#8a97a3" stroke-width="2.6" stroke-dasharray="6 5"/>
+<text x="665" y="951" font-size="13.5" fill="#1b2a38">Internal, not encrypted:</text>
+<text x="665" y="969" font-size="13.5" fill="#1b2a38">never leaves the server</text>
+<use href="#lock" x="627" y="986" width="16" height="19.2" style="color:#2f7a56"/>
+<text x="665" y="1003" font-size="13.5" fill="#1b2a38">Encrypted</text>
+</svg>

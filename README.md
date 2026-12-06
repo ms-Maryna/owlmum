@@ -1,145 +1,206 @@
 <p align="center">
-  <img src="doc/images/owlmum-logo.svg" alt="OwlMum logo" width="180">
+  <img src="docs/images/owlmum-logo.svg" alt="OwlMum logo" width="140">
 </p>
-
 
 # OwlMum
 
-A night watcher for children aged 3 to 10 that does not use a camera.
+**A night watcher for children aged 3 to 10 that does not use a camera.**
 
-This is my individual project for the IoT module of the BSc (Hons) in
-Computing in Software Development at Dundalk Institute of Technology,
-2026/27.
+OwlMum sits in a child's bedroom and tells a parent, on their phone,
+when the child wakes up and whether the room is too warm, too cold, too
+dry or too damp. The parent can also turn on a soft night light from
+the phone, without opening the door.
 
-Author: Maryna Hordiienko
+- Live website: https://owlmum.online
+- Author: Maryna Hordiienko
+- Module: Internet of Things, BSc (Hons) in Computing in Software
+  Development, Dundalk Institute of Technology, 2026/27
+
+<p align="center">
+  <img src="server/static/images/owlmum-owl.jpg" alt="The OwlMum prototype: a black owl on a starry box" width="300">
+</p>
 
 ## The idea
 
-The idea for OwlMum came from the picture of a mother owl. She stays
-awake at night, she can see in the dark, and she watches over her nest
-without disturbing it. I wanted to build something that does the same
-for a sleeping child. The name comes from the mother owl, but OwlMum is
-for any parent, mum or dad.
+A mother owl stays awake at night, sees in the dark and watches over
+her nest without disturbing it. OwlMum does the same for a sleeping
+child. The name comes from the mother owl, but OwlMum is for any
+parent.
 
-OwlMum is a small device that sits in a child's bedroom. It quietly
-checks whether the child is moving and whether the room is comfortable,
-and it sends this information to a secure website. A parent can then
-check on their child from another room or from their phone. They do not
-need to open the door, and they do not need to watch their child on a
-camera.
+## Why there is no camera and no microphone
 
-## Why I decided not to use a camera
+Most monitors for parents put a camera in the child's bedroom. OwlMum
+does not, for four reasons:
 
-Many products for parents put a camera in the child's bedroom. OwlMum
-is aimed at children between 3 and 10 years old, because this is the
-age when children begin to understand that someone is watching them.
+1. **Children know when they are watched.** From about four years old
+   children understand that others can see them (Wellman, Cross and
+   Watson, 2001), and five year olds already behave differently when
+   someone is watching (Engelmann, Herrmann and Tomasello, 2012).
+2. **Trust.** Constant monitoring is linked with lower trust between
+   parents and children (OPC, 2012).
+3. **Security.** Video baby monitors have been hacked, including a
+   camera in an eight year old girl's bedroom in 2019.
+4. **The right to privacy.** Article 16 of the UN Convention on the
+   Rights of the Child.
 
-Psychologists call this understanding theory of mind. At around four
-years old, children start to realise that other people can see things
-and have their own thoughts and beliefs (Wellman, Cross and Watson,
-2001).
+OwlMum gives the parent only what they need. There is no video or
+audio, so there is nothing to leak. The full research is in
+[docs/01-concept/research.md](docs/01-concept/research.md).
 
-Research also shows that being watched changes how children behave. In
-one study, 96 five year olds played a game where they could take
-stickers that belonged to another child. When another child was
-watching them, they took stickers in only 4% of cases. When they were
-alone, they did it in 24% of cases. Chimpanzees in the same test
-behaved the same way whether they were watched or not. The researchers
-concluded that by the age of five, children already care about their
-reputation and try to manage it when they know someone is looking
-(Engelmann, Herrmann and Tomasello, 2012). From this I think it is
-reasonable to suggest that a child who knows there is a camera in their
-bedroom may not feel as free and relaxed as they would without one.
+## Features
 
-There is also a question of trust. A review of research by the Office
-of the Privacy Commissioner of Canada found that parental monitoring is
-linked with lower trust between parents and children. It also found
-that constant surveillance gives children fewer chances to become
-independent and learn to manage themselves. The authors point out that
-more research is still needed on the long term effects (OPC, 2012).
+| Feature | Part | What the parent sees |
+|---|---|---|
+| **Owl Eyes** | PIR motion sensor | The child got out of bed (Motion mode) |
+| **Moon Watch** | Phototransistor | The child turned on their night light (Night light mode) |
+| **Nest Climate** | DHT22 | Temperature and humidity, with a warning outside 16 to 20 °C or 30 to 60 % |
+| **Moonlight** | White LED | A switch on the website turns the night light in the room on and off |
+| **Wake ups** | Server | How many times the child woke up tonight, and the History of the last seven nights |
 
-Security was another reason. Cameras in children's rooms can be hacked.
-In 2015, security researchers tested nine popular video baby monitors
-and gave most of them an F for security (Christian Science Monitor,
-2015). In 2019, a stranger hacked a home security camera in the bedroom
-of an eight year old girl in Mississippi and spoke to her through it
-(Boston.com, 2019).
+### Two modes, because of pets
 
-Finally, children have a right to privacy. This is set out in Article
-16 of the UN Convention on the Rights of the Child (CRIN, n.d.).
+My Universal Design persona, Katie, has a cat. A motion sensor would
+think the cat is the child, every night. So the parent chooses:
 
-For all of these reasons, OwlMum gives parents the information they
-really need, which is whether their child is sleeping and whether the
-room is comfortable, without filming the child at all. Because there is
-no camera and no microphone, there is no video or audio that could ever
-be leaked.
+- **Motion mode** for homes without pets.
+- **Night light mode** for homes with a cat or a dog. The parent
+  measures the child's night light once. Later, if the dark room becomes
+  as bright as that night light, OwlMum counts a wake up. Brighter light
+  means a grown-up turned on the main light, so it is not counted.
 
-## What OwlMum can do
-
-Owl Eyes uses a motion sensor to notice when the child moves or wakes
-up, so the parent can see it on the website straight away.
-
-Nest Climate uses a DHT22 sensor to measure the temperature and
-humidity in the room. If the room becomes too hot, too cold, too dry or
-too damp, the parent sees a warning.
-
-Moon Watch uses a light sensor to tell whether the room is dark or
-whether someone has switched on the light.
-
-Moonlight is a small night light made from an LED. The parent can turn
-it on or off from the website without going into the room.
-
-Morning Report is a summary of the night that the server prepares
-automatically every morning. It shows how many times the child woke up
-and what the average temperature in the room was.
+The persona, the sketches and the seven principles of Universal Design
+are in [docs/03-universal-design](docs/03-universal-design/universal-design.md).
 
 ## How it works
 
-The device in the bedroom is a Raspberry Pi 400 with the sensors
-connected to it. It sends its readings through a publish and subscribe
-service, and it also listens on the same service for commands such as
-turning the night light on or off. The website is built with FastAPI
-and runs on an AWS server behind Nginx, with HTTPS and its own domain
-name. The website stores the readings in a database. The parent logs in
-to the website securely from a browser or a phone.
+```mermaid
+flowchart LR
+    Pi["Raspberry Pi<br/>sensors + LED"] -- "readings (MQTT over TLS)" --> MQ["Mosquitto<br/>on AWS"]
+    MQ -- "moonlight, calibrate" --> Pi
+    MQ <--> App["FastAPI app<br/>Docker"]
+    App <--> DB[("SQLite")]
+    Parent["Parent's phone"] -- HTTPS --> CF["Cloudflare"] --> NG["Nginx"] --> App
+```
 
-```
-Raspberry Pi 400 with sensors
-        |  sends readings, receives commands
-Publish and subscribe service with secured channels
-        |
-FastAPI website on AWS (Nginx, HTTPS, custom domain)  <-->  Database
-        |
-Parent's browser or phone (secure login)
-```
+1. The Raspberry Pi reads the sensors and publishes them to my own
+   Mosquitto broker over MQTT.
+2. The FastAPI app on AWS receives the readings, counts wake ups and
+   saves a reading every minute to the database.
+3. The parent logs in on the website and sees the room live. Commands
+   such as Moonlight go back to the Pi over MQTT.
+
+Topics, API routes, database tables and timings are in
+[docs/04-software/architecture.md](docs/04-software/architecture.md).
 
 ## Technology
 
-The device runs Raspberry Pi OS and the code on it is written in
-Python. The website uses FastAPI for both the backend and the frontend.
-Communication between the device and the server goes through a publish
-and subscribe service. The website is hosted on AWS with an Nginx web
-server, HTTPS and a custom domain. I have not chosen the database yet.
+| Part | Technology |
+|---|---|
+| Device | Raspberry Pi, Python, gpiozero, paho-mqtt |
+| Messages | MQTT over TLS with Eclipse Mosquitto (passwords and an access control list) |
+| Backend | FastAPI, async SQLAlchemy, SQLite, fastapi-mqtt |
+| Frontend | Jinja templates, Bootstrap 5.3, JavaScript modules |
+| Login | JWT tokens, passwords hashed with Argon2id (pwdlib) |
+| Hosting | AWS EC2 (Ubuntu 24.04), Docker Compose, Nginx, Cloudflare, domain owlmum.online |
 
-## More about the project
+## Security in short
 
-You can find more detail in the docs folder. The concept file describes
-the idea and who it is for, the hardware file lists the parts and what
-each one does, the research file explains how I chose the idea and the
-parts, and the plan file shows my deadlines and progress. My use of AI
-is recorded in AI_Chat_Log.md.
+- No camera, no microphone, sign up with email only.
+- Passwords hashed with Argon2id with a random salt.
+- Every API route needs a JWT token, and a user can only see their own
+  data. The automatic API docs are turned off.
+- Mosquitto refuses anonymous clients and each client can only use its
+  own topics.
+- The app port is bound to `127.0.0.1`, so only Nginx can reach it.
+- HTTPS all the way to the server (Let's Encrypt, Cloudflare Full
+  strict), and MQTT over TLS on port 8883 from the Pi.
+- All secrets live in `.env` files that git ignores.
 
-- [Concept](doc/concept.md)
-- [Hardware](doc/hardware.md)
-- [Research](doc/research.md)
-- [Plan and progress](doc/plan.md)
-- [AI chat log](AI_Chat_Log.md)
+What is done, why, and what is still missing is in
+[docs/05-security/security.md](docs/05-security/security.md).
+
+## Repository structure
+
+```
+owlmum/
+├── README.md                  This file
+├── AI_Chat_Log.md             How I used AI in this project
+├── docker-compose.yml         Runs the website and Mosquitto on the server
+├── .env.example               The settings the server needs (no real values)
+├── device/                    Runs on the Raspberry Pi
+│   ├── owlmum_device.py       Reads the sensors, sends readings, listens for commands
+│   ├── .env.example
+│   └── tests/                 Small scripts to test each part on its own
+├── server/                    The FastAPI website and API
+│   ├── main.py                Starts the app, pages and error handlers
+│   ├── auth.py                Argon2id passwords and JWT tokens
+│   ├── live.py                MQTT: live state, wake ups, saving readings
+│   ├── models.py, schemas.py, database.py, config.py
+│   ├── routers/               user, device and reading routes
+│   ├── templates/             Jinja pages, all extend layout.html
+│   ├── static/                CSS, JavaScript, images and the promo video
+│   └── Dockerfile
+├── mosquitto/
+│   ├── config/                Mosquitto settings and access control list
+│   └── copy-certs.sh          Copies the TLS certificate for Mosquitto after renewal
+└── docs/
+    ├── 01-concept/            Concept, research, plan
+    ├── 02-hardware/           Parts, wiring, sensor tests, Fritzing
+    ├── 03-universal-design/   Persona, scenario, night light calibration
+    ├── 04-software/           Architecture, MQTT topics, API, database
+    ├── 05-security/           Security decisions and limits
+    ├── 06-deployment/         AWS, Docker, Nginx and Cloudflare, step by step
+    └── 07-development-log/    Progress log and every decision with its reason
+```
+
+A guide to all the documents is in [docs/README.md](docs/README.md).
+
+## Running it
+
+### On the Raspberry Pi
+
+1. Wire the parts as in [docs/02-hardware/wiring.md](docs/02-hardware/wiring.md).
+2. Copy `device/.env.example` to `device/.env` and fill in the MQTT host
+   (`mqtt.owlmum.online`), port (`8883`), user and password.
+3. Run:
+
+```
+python device/owlmum_device.py
+```
+
+Stop it with `Ctrl+C`, not `Ctrl+Z`, so the GPIO pins are freed.
+
+### The website on a laptop
+
+From the `server` folder, with a virtual environment:
+
+```
+pip install aiosqlite fastapi-mqtt "fastapi[standard]" greenlet jinja2 "pwdlib[argon2]" pydantic-settings pyjwt sqlalchemy uvicorn
+uvicorn main:app --reload
+```
+
+Create `server/.env` first with `SECRET_KEY`, `MQTT_HOST`, `MQTT_USER`
+and `MQTT_PASSWORD`. Without an MQTT broker the website still starts
+and shows the device as offline.
+
+### On the server
+
+```
+git pull
+docker compose up -d --build
+```
+
+The full deployment, with screenshots, is in
+[docs/06-deployment/cloud-deployment.md](docs/06-deployment/cloud-deployment.md),
+and HTTPS and MQTT over TLS are in
+[docs/06-deployment/tls.md](docs/06-deployment/tls.md).
 
 ## Limitations
 
-OwlMum can notice movement, but it cannot detect breathing. It is not
-a medical device and should never be relied on to protect a child
-against SIDS.
+- OwlMum cannot detect breathing. It is not a medical device and must
+  never be relied on to protect a child against SIDS.
+- The light is measured in four levels, so a night light as bright as a
+  lamp cannot be told apart from it.
 
 ## References
 

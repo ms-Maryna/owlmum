@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" font-family="Inter, DejaVu Sans, sans-serif">
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2a38" flood-opacity="0.08"/></filter></defs>
+<rect width="1600" height="980" fill="#f6f4ef"/>
+<text x="30" y="52" font-size="30" font-weight="700" fill="#1b2a38">OwlMum wiring diagram</text>
+<text x="30" y="82" font-size="16" fill="#52636b">Raspberry Pi 400 with a T-Cobbler Plus and a breadboard. Pins are BCM GPIO numbers, physical pin in brackets.</text>
+<g filter="url(#sh)"><rect x="30" y="110" width="370" height="840" rx="16" fill="#fff" stroke="#d3dbe0"/></g>
+<text x="54" y="146" font-size="19" font-weight="700" fill="#1b2a38" text-anchor="start">Raspberry Pi 400</text>
+<text x="54" y="170" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">GPIO header on the back, ribbon</text>
+<text x="54" y="190" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">cable to a T-Cobbler Plus</text>
+<rect x="54" y="210" width="322" height="110" rx="12" fill="#e9e3dc" stroke="#cfc6bb"/>
+<rect x="66.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="89.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="113.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="136.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="160.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="183.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="207.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="230.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="254.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="277.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="301.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="324.5" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="348.0" y="222" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="66.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="89.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="113.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="136.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="160.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="183.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="207.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="230.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="254.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="277.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="301.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="324.5" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="348.0" y="245" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="66.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="89.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="113.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="136.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="160.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="183.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="207.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="230.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="254.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="277.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="301.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="324.5" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="348.0" y="268" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="66.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="89.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="113.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="136.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="160.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="183.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="207.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="230.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="254.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="277.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="301.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="324.5" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<rect x="348.0" y="291" width="19" height="17" rx="3" fill="#ffffff" stroke="#d8d0c6"/>
+<text x="54" y="356" font-size="13" font-weight="700" fill="#1b2a38" text-anchor="start">PINS USED</text>
+<rect x="54" y="390" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="417" r="11" fill="#d64545"/>
+<text x="102" y="413" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">3.3V</text>
+<text x="102" y="432" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 1</text>
+<text x="362" y="422" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">DHT22 VCC, light sensor</text>
+<rect x="54" y="456" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="483" r="11" fill="#e08a2e"/>
+<text x="102" y="479" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">5V</text>
+<text x="102" y="498" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 2</text>
+<text x="362" y="488" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">PIR VCC</text>
+<rect x="54" y="522" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="549" r="11" fill="#2b2b2b"/>
+<text x="102" y="545" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GND</text>
+<text x="102" y="564" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 6</text>
+<text x="362" y="554" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">all parts</text>
+<rect x="54" y="588" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="615" r="11" fill="#2f7a56"/>
+<text x="102" y="611" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GPIO4</text>
+<text x="102" y="630" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 7</text>
+<text x="362" y="620" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">DHT22 data</text>
+<rect x="54" y="654" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="681" r="11" fill="#7b4fb0"/>
+<text x="102" y="677" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GPIO17</text>
+<text x="102" y="696" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 11</text>
+<text x="362" y="686" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">light sensor read</text>
+<rect x="54" y="720" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="747" r="11" fill="#c9a227"/>
+<text x="102" y="743" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GPIO22</text>
+<text x="102" y="762" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 15</text>
+<text x="362" y="752" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">light sensitivity</text>
+<rect x="54" y="786" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="813" r="11" fill="#2f6db5"/>
+<text x="102" y="809" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GPIO23</text>
+<text x="102" y="828" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 16</text>
+<text x="362" y="818" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">PIR OUT</text>
+<rect x="54" y="852" width="322" height="54" rx="10" fill="#f7f8f9" stroke="#e1e6ea"/>
+<circle cx="80" cy="879" r="11" fill="#c2417e"/>
+<text x="102" y="875" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="start">GPIO26</text>
+<text x="102" y="894" font-size="12.5" font-weight="400" fill="#52636b" text-anchor="start">pin 37</text>
+<text x="362" y="884" font-size="13" font-weight="400" fill="#52636b" text-anchor="end">Moonlight LED</text>
+<g filter="url(#sh)"><rect x="430" y="110" width="560" height="410" rx="16" fill="#fff" stroke="#d3dbe0"/></g>
+<text x="454" y="146" font-size="19" font-weight="700" fill="#1b2a38" text-anchor="start">Nest Climate: DHT22</text>
+<text x="454" y="170" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">Temperature and humidity</text>
+<rect x="454" y="474" width="272" height="28" rx="6" fill="#eef2f4"/>
+<text x="466" y="493" font-size="13.5" font-family="DejaVu Sans Mono, monospace" fill="#1b2a38">kernel driver: /sys/bus/iio/...</text>
+<rect x="480" y="210" width="120" height="210" rx="10" fill="#f2f4f5" stroke="#1b2a38" stroke-width="2.5"/>
+<rect x="498" y="228" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="228" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="228" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="228" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="498" y="244" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="244" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="244" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="244" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="498" y="260" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="260" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="260" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="260" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="498" y="276" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="276" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="276" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="276" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="498" y="292" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="292" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="292" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="292" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="498" y="308" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="521" y="308" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="544" y="308" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<rect x="567" y="308" width="15" height="9" rx="2" fill="#dfe4e8"/>
+<text x="540" y="350" font-size="15" font-weight="700" fill="#1b2a38" text-anchor="middle">DHT22</text>
+<text x="610" y="244" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">1 VCC</text>
+<text x="610" y="294" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">2 DATA</text>
+<text x="610" y="344" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">3 n/c</text>
+<text x="610" y="394" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">4 GND</text>
+<polyline points="600,250 900,250" fill="none" stroke="#d64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="900" y="234" width="91.6" height="32" rx="16" fill="#d64545"/>
+<text x="945.8" y="255" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3.3V (1)</text>
+<polyline points="600,300 900,300" fill="none" stroke="#2f7a56" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="900" y="284" width="99.8" height="32" rx="16" fill="#2f7a56"/>
+<text x="949.9" y="305" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GPIO4 (7)</text>
+<line x1="600" y1="350" x2="630" y2="350" stroke="#b8c1c8" stroke-width="2.5"/>
+<polyline points="600,400 900,400" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="900" y="384" width="50.599999999999994" height="32" rx="16" fill="#2b2b2b"/>
+<text x="925.3" y="405" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<circle cx="770" cy="250" r="5" fill="#1b2a38"/>
+<circle cx="770" cy="300" r="5" fill="#1b2a38"/>
+<rect x="760" y="258" width="20" height="34" rx="3" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="770" y1="250" x2="770" y2="258" stroke="#1b2a38" stroke-width="2.5"/><line x1="770" y1="292" x2="770" y2="300" stroke="#1b2a38" stroke-width="2.5"/>
+<text x="788" y="281" font-size="13" font-weight="600" fill="#52636b" text-anchor="start">10k pull up</text>
+<g filter="url(#sh)"><rect x="1010" y="110" width="560" height="410" rx="16" fill="#fff" stroke="#d3dbe0"/></g>
+<text x="1034" y="146" font-size="19" font-weight="700" fill="#1b2a38" text-anchor="start">Owl Eyes: HC-SR501 PIR</text>
+<text x="1034" y="170" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">Motion</text>
+<rect x="1034" y="474" width="152" height="28" rx="6" fill="#eef2f4"/>
+<text x="1046" y="493" font-size="13.5" font-family="DejaVu Sans Mono, monospace" fill="#1b2a38">MotionSensor(23)</text>
+<rect x="1060" y="220" width="150" height="190" rx="10" fill="#f2f4f5" stroke="#1b2a38" stroke-width="2.5"/>
+<circle cx="1135" cy="300" r="50" fill="#ffffff" stroke="#1b2a38" stroke-width="2.5"/>
+<circle cx="1135" cy="300" r="14" fill="none" stroke="#d3dbe0" stroke-width="1.5"/>
+<circle cx="1135" cy="300" r="28" fill="none" stroke="#d3dbe0" stroke-width="1.5"/>
+<circle cx="1135" cy="300" r="40" fill="none" stroke="#d3dbe0" stroke-width="1.5"/>
+<text x="1135" y="385" font-size="14" font-weight="700" fill="#1b2a38" text-anchor="middle">HC-SR501</text>
+<text x="1220" y="254" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">VCC</text>
+<polyline points="1210,260 1460,260" fill="none" stroke="#e08a2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1460" y="244" width="75.19999999999999" height="32" rx="16" fill="#e08a2e"/>
+<text x="1497.6" y="265" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">5V (2)</text>
+<text x="1220" y="309" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">OUT</text>
+<polyline points="1210,315 1460,315" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1460" y="299" width="116.19999999999999" height="32" rx="16" fill="#2f6db5"/>
+<text x="1518.1" y="320" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GPIO23 (16)</text>
+<text x="1220" y="364" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">GND</text>
+<polyline points="1210,370 1460,370" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1460" y="354" width="50.599999999999994" height="32" rx="16" fill="#2b2b2b"/>
+<text x="1485.3" y="375" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<g filter="url(#sh)"><rect x="430" y="540" width="560" height="410" rx="16" fill="#fff" stroke="#d3dbe0"/></g>
+<text x="454" y="576" font-size="19" font-weight="700" fill="#1b2a38" text-anchor="start">Moonlight: white LED</text>
+<text x="454" y="600" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">The soft night light</text>
+<rect x="454" y="904" width="80" height="28" rx="6" fill="#eef2f4"/>
+<text x="466" y="923" font-size="13.5" font-family="DejaVu Sans Mono, monospace" fill="#1b2a38">LED(26)</text>
+<rect x="460" y="714" width="116.19999999999999" height="32" rx="16" fill="#c2417e"/>
+<text x="518.1" y="735" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GPIO26 (37)</text>
+<polyline points="576.2,730 620,730" fill="none" stroke="#c2417e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="620" y1="730" x2="645.0" y2="730" stroke="#1b2a38" stroke-width="2.5"/>
+<rect x="645.0" y="719" width="60" height="22" rx="4" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="705.0" y1="730" x2="730" y2="730" stroke="#1b2a38" stroke-width="2.5"/>
+<text x="675.0" y="712" font-size="13" font-weight="600" fill="#52636b" text-anchor="middle">resistor</text>
+<line x1="730" y1="730" x2="760" y2="730" stroke="#1b2a38" stroke-width="2.5"/>
+<polygon points="760,710 760,750 794,730" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="794" y1="710" x2="794" y2="750" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="774" y1="704" x2="788" y2="688" stroke="#c9a227" stroke-width="2.2"/>
+<polygon points="788,688 781,692 787,696" fill="#c9a227"/>
+<line x1="788" y1="704" x2="802" y2="688" stroke="#c9a227" stroke-width="2.2"/>
+<polygon points="802,688 795,692 801,696" fill="#c9a227"/>
+<text x="758" y="774" font-size="12" font-weight="600" fill="#52636b" text-anchor="middle">long leg +</text>
+<text x="800" y="774" font-size="12" font-weight="600" fill="#52636b" text-anchor="start">short leg</text>
+<polyline points="794,730 880,730 880,820" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="850" y="824" width="50.599999999999994" height="32" rx="16" fill="#2b2b2b"/>
+<text x="875.3" y="845" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<text x="460" y="880" font-size="13.5" font-weight="400" fill="#52636b" text-anchor="start">The resistor limits the current, so the LED and the GPIO pin</text>
+<text x="460" y="900" font-size="13.5" font-weight="400" fill="#52636b" text-anchor="start">are not damaged.</text>
+<g filter="url(#sh)"><rect x="1010" y="540" width="560" height="410" rx="16" fill="#fff" stroke="#d3dbe0"/></g>
+<text x="1034" y="576" font-size="19" font-weight="700" fill="#1b2a38" text-anchor="start">Moon Watch: phototransistor</text>
+<text x="1034" y="600" font-size="14" font-weight="400" fill="#52636b" text-anchor="start">Light level 0 to 3 with three sensitivities</text>
+<rect x="1034" y="904" width="232" height="28" rx="6" fill="#eef2f4"/>
+<text x="1046" y="923" font-size="13.5" font-family="DejaVu Sans Mono, monospace" fill="#1b2a38">read GPIO17, switch GPIO22</text>
+<rect x="1120" y="607" width="91.6" height="32" rx="16" fill="#d64545"/>
+<text x="1165.8" y="628" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3.3V (1)</text>
+<polyline points="1160,639 1160,663" fill="none" stroke="#d64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1160" cy="698" r="30" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1150" y1="682" x2="1150" y2="714" stroke="#1b2a38" stroke-width="3"/>
+<line x1="1150" y1="692" x2="1160" y2="668" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1150" y1="704" x2="1160" y2="728" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1160" y1="663" x2="1160" y2="668" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1098" y1="668" x2="1122" y2="684" stroke="#c9a227" stroke-width="2.2"/>
+<polygon points="1124,686 1116,684 1120,678" fill="#c9a227"/>
+<line x1="1098" y1="682" x2="1122" y2="698" stroke="#c9a227" stroke-width="2.2"/>
+<polygon points="1124,700 1116,698 1120,692" fill="#c9a227"/>
+<text x="1200" y="688" font-size="12.5" font-weight="600" fill="#52636b" text-anchor="start">short leg to 3.3V</text>
+<text x="1200" y="728" font-size="12.5" font-weight="600" fill="#52636b" text-anchor="start">long leg to the node</text>
+<line x1="1160" y1="728" x2="1160" y2="760" stroke="#1b2a38" stroke-width="2.5"/>
+<circle cx="1160" cy="760" r="5" fill="#1b2a38"/>
+<text x="1146" y="765" font-size="12.5" font-weight="600" fill="#52636b" text-anchor="end">node</text>
+<polyline points="1160,760 1430,760" fill="none" stroke="#7b4fb0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1430" y="744" width="116.19999999999999" height="32" rx="16" fill="#7b4fb0"/>
+<text x="1488.1" y="765" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GPIO17 (11)</text>
+<line x1="1160" y1="760" x2="1160" y2="775.0" stroke="#1b2a38" stroke-width="2.5"/>
+<rect x="1149" y="775.0" width="22" height="60" rx="4" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1160" y1="835.0" x2="1160" y2="850" stroke="#1b2a38" stroke-width="2.5"/>
+<text x="1140" y="810.0" font-size="13" font-weight="600" fill="#52636b" text-anchor="end">100k to GND</text>
+<rect x="1130" y="852" width="50.599999999999994" height="32" rx="16" fill="#2b2b2b"/>
+<text x="1155.3" y="873" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<circle cx="1250" cy="760" r="5" fill="#1b2a38"/>
+<line x1="1250" y1="760" x2="1250" y2="775.0" stroke="#1b2a38" stroke-width="2.5"/>
+<rect x="1239" y="775.0" width="22" height="60" rx="4" fill="#fff" stroke="#1b2a38" stroke-width="2.5"/>
+<line x1="1250" y1="835.0" x2="1250" y2="850" stroke="#1b2a38" stroke-width="2.5"/>
+<text x="1270" y="810.0" font-size="13" font-weight="600" fill="#52636b" text-anchor="start">10k</text>
+<polyline points="1250,850 1430,850" fill="none" stroke="#c9a227" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1430" y="834" width="116.19999999999999" height="32" rx="16" fill="#c9a227"/>
+<text x="1488.1" y="855" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GPIO22 (15)</text>
+</svg>

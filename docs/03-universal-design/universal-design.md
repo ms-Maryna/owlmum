@@ -62,7 +62,7 @@ Katie measures her night light once, and OwlMum remembers it. After
 that, an alert only appears when the room goes from dark to the night
 light level.
 
-![How OwlMum reads the light](images/ud/06-light-levels.png)
+![How OwlMum reads the light](images/06-light-levels.png)
 
 Katie does not need to measure the dark or the main light. The sensor
 already knows what dark is, and anything brighter than the night light
@@ -76,18 +76,18 @@ alert.
 Katie opens owlmum.online on her phone and logs in. Next to Night light
 it says "Not set up yet", and she taps **Set up**.
 
-![The dashboard before set up](images/ud/01-dashboard-before.png)
+![The dashboard before set up](images/01-dashboard-before.png)
 
 A short list of steps appears. Katie goes into Ella's room, turns off
 the main light, turns on only the night light and taps **Measure**.
 
-![The set up steps](images/ud/02-setup-steps.png)
+![The set up steps](images/02-setup-steps.png)
 
 A few seconds later OwlMum tells her that the night light was saved. If
 the sensor could not see the light, for example because it was too far
 away, OwlMum says what to do instead of showing a technical error.
 
-![The result of the set up](images/ud/03-setup-result.png)
+![The result of the set up](images/03-setup-result.png)
 
 ### At night: Ella wakes up
 
@@ -96,7 +96,7 @@ shows "Your child turned on the night light at 02:14". It also shows
 that the room is too warm, so Katie turns the heating down a little
 without going into the room.
 
-![The alert at night](images/ud/04-night-alert.png)
+![The alert at night](images/04-night-alert.png)
 
 Later Katie turns on the main light in Ella's room to check on her. The
 room is now much brighter than the night light, so OwlMum knows it is
@@ -108,7 +108,7 @@ happens at all.
 The History page shows each time the night light was turned on, newest
 first. Katie can see that Ella woke up three times last night.
 
-![The History page](images/ud/05-history.png)
+![The History page](images/05-history.png)
 
 ## How it meets the principles of Universal Design
 
@@ -130,7 +130,7 @@ sensor is by switching between a 100k resistor, its own internal
 resistor and a 10k resistor. The full wiring is in
 [night-light-calibration.md](night-light-calibration.md).
 
-![The light sensor on the breadboard](images/light-circuit.jpg)
+![The light sensor on the breadboard](../02-hardware/images/light-circuit.jpg)
 
 ## What is not finished yet
 
