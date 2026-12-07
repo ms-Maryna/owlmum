@@ -78,7 +78,7 @@ def public_state(device: models.Device):
         }
     level = state["light_level"]
     if level is not None and level > 0 and level == device.night_light_level:
-        light_label = "Night light"
+        light_label = "Bedside lamp on"
     else:
         light_label = LIGHT_LABELS.get(level, "Unknown")
     return {

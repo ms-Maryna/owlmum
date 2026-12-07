@@ -225,3 +225,9 @@ footer a { color: var(--ink) !important; text-decoration: underline; }
 .form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
 .form-check-input:focus { box-shadow: 0 0 0 0.2rem rgba(74, 58, 40, 0.25); border-color: var(--rule); }
 .table { --bs-table-bg: transparent; --bs-table-color: var(--ink); border-color: var(--rule); }
+
+/* Chart numbers: clear lining figures, not the small old-style ones */
+.history-chart text, .stat-value, .history-summary {
+  font-family: "Playfair Display", Georgia, serif;
+  font-variant-numeric: lining-nums;
+}

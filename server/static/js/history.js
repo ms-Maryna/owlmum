@@ -36,10 +36,10 @@ function drawChart(sensor, readings, start, end) {
   const max = sensor.key === 'motion' ? 1 : sensor.key === 'light_level' ? 3 : Math.ceil(Math.max(...numbers))+1;
   const x = t => 48 + (t-start)/(end-start)*440;
   const y = v => 145 - (v-min)/(max-min)*125;
-  let svg = `<svg class="history-chart" viewBox="0 0 500 180" role="img" aria-label="${sensor.name} over the selected day">`;
+  let svg = `<svg class="history-chart" viewBox="0 0 515 190" role="img" aria-label="${sensor.name} over the selected day">`;
   const ticks = sensor.key === 'motion' ? [0,1] : sensor.key === 'light_level' ? [0,1,2,3] : [min,(min+max)/2,max];
-  for (const tick of ticks) svg += `<line x1="48" x2="488" y1="${y(tick)}" y2="${y(tick)}" stroke="#dce1dc"/><text x="42" y="${y(tick)+4}" text-anchor="end" font-size="11" fill="#52636b">${sensor.key==='motion'?(tick?'Yes':'No'):Number(tick.toFixed(1))}</text>`;
-  for (let h=0;h<=24;h+=6) svg += `<text x="${48+h/24*440}" y="168" text-anchor="middle" font-size="11" fill="#52636b">${String(h).padStart(2,'0')}:00</text>`;
+  for (const tick of ticks) svg += `<line x1="48" x2="488" y1="${y(tick)}" y2="${y(tick)}" stroke="#dce1dc"/><text x="42" y="${y(tick)+4}" text-anchor="end" font-size="17" fill="#2f2418">${sensor.key==='motion'?(tick?'Yes':'No'):Number(tick.toFixed(1))}</text>`;
+  for (let h=0;h<=24;h+=6) svg += `<text x="${48+h/24*440}" y="178" text-anchor="middle" font-size="17" fill="#2f2418">${String(h).padStart(2,'0')}:00</text>`;
   // Break the line across missing data rather than implying continuous readings.
   let path = '', previous = null;
   for (const r of values) {
@@ -69,7 +69,7 @@ async function loadDay() {
     status.textContent = readings.length ? '' : 'No sensor readings for this date.';
     sensors.forEach(s => drawChart(s,readings,start.getTime(),end.getTime()));
     if(!events.length) eventsList.textContent='No activity recorded for this date.';
-    for(const event of events){const li=document.createElement('li');li.className='border-bottom py-2';li.textContent=`${formatTime(event.date_timestamp)} — ${event.source==='night_light'?'Night light detected':'Motion detected'}`;eventsList.appendChild(li);}
+    for(const event of events){const li=document.createElement('li');li.className='border-bottom py-2';li.textContent=`${formatTime(event.date_timestamp)} — ${event.source==='night_light'?'Bedside lamp turned on':'Motion detected'}`;eventsList.appendChild(li);}
   } catch(error) {if(request===requestNumber)status.textContent='Unable to load history. Please try again.';}
 }
 if(await requireLogin()){
