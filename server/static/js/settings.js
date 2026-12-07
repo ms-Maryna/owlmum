@@ -65,10 +65,14 @@ async function saveMode(mode) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ mode }),
   });
+  const note = document.getElementById("modeSaved");
   if (response.ok) {
     device = await response.json();
     showDevice();
+    const name = mode === "night_light" ? "Night light mode" : "Motion mode";
+    note.textContent = `Saved: ${name} is on.`;
   } else {
+    note.textContent = "";
     showError(getErrorMessage(await response.json()));
   }
 }

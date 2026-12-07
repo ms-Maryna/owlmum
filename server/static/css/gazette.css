@@ -1,0 +1,227 @@
+/* OwlMum Gazette: an old newspaper look.
+   Loaded after main.css, so it only overrides colours, fonts and frames.
+   Remove the <link> to gazette.css in layout.html to go back to the old style. */
+
+:root {
+  --paper: #efe4cc;
+  --paper-light: #f6eedb;
+  --ink: #2f2418;
+  --ink-soft: #5b4630;
+  --rule: #4a3a28;
+  --sepia-photo: sepia(0.75) contrast(1.05) brightness(0.97);
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "IM Fell English", Georgia, serif;
+}
+
+body {
+  background-color: var(--paper);
+  /* Left: hand-drawn flowers. Middle: a soft darker edge like old paper */
+  background-image:
+    url("../images/floral-border.svg"),
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 90, 50, 0.18) 100%);
+  background-repeat: repeat-y, no-repeat;
+  background-position: left top, center;
+  background-size: 120px auto, 100% 100%;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Right: the same flowers, mirrored */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 100%;
+  background: url("../images/floral-border.svg") repeat-y;
+  background-size: 120px auto;
+  transform: scaleX(-1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main, footer, .hero, .section { position: relative; z-index: 1; }
+.site-header { position: relative; z-index: 2; }
+
+/* Keep the page narrower so the flowers never cover the text */
+@media (min-width: 1350px) {
+  .container, .container-lg, .container-xl, .container-xxl { max-width: 1080px; }
+}
+
+/* On smaller screens there is no room for the flowers */
+@media (max-width: 1349px) {
+  body { background-image: none; }
+  body::after { display: none; }
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: var(--font-heading);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+p, .lead, li, small { color: var(--ink); }
+
+/* Masthead */
+.site-header .navbar.bg-night {
+  background: var(--paper-light) !important;
+  border-bottom: 4px double var(--rule);
+}
+.site-header .navbar-brand {
+  font-family: "UnifrakturMaguntia", serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--ink) !important;
+}
+.site-header .navbar-nav .nav-link {
+  color: var(--ink) !important;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+.site-header .navbar-nav .nav-link:hover {
+  background: transparent;
+  border-color: var(--rule);
+}
+.site-header .navbar-toggler { border-color: var(--rule); }
+.site-header .navbar-toggler-icon { filter: invert(1) sepia(1); }
+.site-header .dropdown-toggle {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 0 !important;
+}
+.site-header::after {
+  content: "Night edition  \2022  A calmer night for families  \2022  No camera, no microphone";
+  display: block;
+  text-align: center;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--rule);
+  padding: 4px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Every block is a newspaper column with a double frame */
+.content-section, .story-panel, .page-intro, .product-frame,
+.hero-product figcaption, .stat-card, .mode-option {
+  background: var(--paper-light) !important;
+  border: 3px double var(--rule) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 3px 0 rgba(74, 58, 40, 0.25) !important;
+  color: var(--ink);
+}
+
+.hero, .section, .section-muted {
+  background: transparent !important;
+  color: var(--ink);
+}
+.section { border-top: 1px solid var(--rule); }
+.hero h1 { color: var(--ink); font-weight: 900; }
+.hero .lead { color: var(--ink); }
+.heading-accent, .brand-heading span { color: #7a4a21; font-style: italic; }
+
+.eyebrow, .video-section .eyebrow {
+  background: transparent !important;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  font-family: var(--font-body);
+  letter-spacing: 0.2em;
+}
+
+/* Photos and the video in sepia; full colour on hover */
+img.hero-photo, .about-photo, .product-frame img, video {
+  filter: var(--sepia-photo);
+  transition: filter 0.4s ease;
+}
+img.hero-photo:hover, .about-photo:hover, .product-frame img:hover, video:hover {
+  filter: none;
+}
+.hero-photo, .about-photo {
+  border: 8px solid var(--paper-light) !important;
+  outline: 1px solid var(--rule);
+  box-shadow: 3px 4px 0 rgba(74, 58, 40, 0.3) !important;
+  transform: rotate(-1deg);
+}
+.hero-product figcaption { font-style: italic; font-family: var(--font-body); font-weight: 400; }
+
+/* The video section becomes a printed page too */
+.video-section, .cta-band { background: transparent !important; }
+.video-section h2, .video-section p, .video-section .eyebrow { color: var(--ink) !important; }
+.video-frame {
+  border: 3px double var(--rule) !important;
+  border-radius: 0 !important;
+  padding: 8px;
+  background: var(--paper-light);
+}
+
+/* Dashboard numbers look like headlines */
+.stat-label { font-family: var(--font-body); letter-spacing: 0.15em; color: var(--ink-soft) !important; }
+.stat-value { font-family: var(--font-heading); color: var(--ink) !important; }
+.wake-count { background: var(--ink) !important; }
+.wake-count .stat-label, .wake-count .stat-value, .wake-count small { color: var(--paper-light) !important; }
+.step-number { background: var(--ink); color: var(--paper-light); border-radius: 0; font-family: var(--font-heading); }
+
+/* Buttons like stamped labels */
+.btn { border-radius: 0; font-family: var(--font-heading); }
+.btn-owl, .btn-night {
+  --bs-btn-bg: var(--ink); --bs-btn-border-color: var(--ink); --bs-btn-color: var(--paper-light);
+  --bs-btn-hover-bg: #4a3a28; --bs-btn-hover-border-color: #4a3a28; --bs-btn-hover-color: var(--paper-light);
+}
+.btn-outline-moon, .hero .btn-outline-moon {
+  --bs-btn-color: var(--ink); --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink); --bs-btn-hover-color: var(--paper-light);
+}
+.alert { border-radius: 0; border: 1px solid var(--rule); background: #f3e2b8; color: var(--ink); font-family: var(--font-body); }
+.badge { border-radius: 0 !important; font-family: var(--font-heading); }
+.badge.bg-success { background: #4f5b2e !important; }
+.badge.bg-danger { background: #8b2e1f !important; }
+.badge.bg-secondary { background: #6f604b !important; }
+
+footer, .site-footer { background: var(--paper-light) !important; color: var(--ink) !important; border-top: 4px double var(--rule); }
+footer a { color: var(--ink) !important; text-decoration: underline; }
+.form-control, .form-select { border-radius: 0; border: 1px solid var(--rule); background: #fffaf0; }
+
+/* Pop-up messages look like a printed notice, not a green box */
+.modal-content {
+  background: var(--paper-light);
+  border: 3px double var(--rule);
+  border-radius: 0;
+  box-shadow: 3px 4px 0 rgba(74, 58, 40, 0.3);
+  color: var(--ink);
+}
+.modal-header.bg-success, .modal-header.bg-danger, .modal-header {
+  background: var(--paper-light) !important;
+  border-bottom: 3px double var(--rule);
+  border-radius: 0;
+}
+.modal-header .modal-title {
+  color: var(--ink) !important;
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+.modal-header.bg-danger .modal-title { color: #8b2e1f !important; }
+.modal-header .btn-close-white { filter: none; }
+.modal-footer { border-top: 1px solid var(--rule); }
+.modal-footer .btn-secondary {
+  --bs-btn-bg: var(--ink); --bs-btn-border-color: var(--ink); --bs-btn-color: var(--paper-light);
+  --bs-btn-hover-bg: #4a3a28; --bs-btn-hover-border-color: #4a3a28;
+}
+.modal-backdrop.show { opacity: 0.35; background: #3a2c1c; }
+
+/* The short "Saved" note under the mode choice */
+.save-note { font-style: italic; color: #4f5b2e; min-height: 1.5em; }
+
+/* Radio buttons, switches and tables in ink colours */
+.form-check-input { border-color: var(--rule); background-color: #fffaf0; }
+.form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+.form-check-input:focus { box-shadow: 0 0 0 0.2rem rgba(74, 58, 40, 0.25); border-color: var(--rule); }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--ink); border-color: var(--rule); }
