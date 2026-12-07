@@ -132,8 +132,26 @@
     </div>
   </div>
 </div>
+<!-- Shown after Save settings and after a successful measurement -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="settingsModalTitle">Settings saved</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="settingsModalMessage" class="fs-5 mb-0"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-moon d-none" id="measureNowBtn" data-bs-dismiss="modal">Measure now</button>
+        <a href="/dashboard" class="btn btn-night">Go to dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock content %}
 
 {% block scripts %}
-<script type="module" src="{{ url_for('static', path='js/settings.js') }}"></script>
+<script type="module" src="{{ url_for('static', path='js/settings.js') }}?v=3"></script>
 {% endblock scripts %}
