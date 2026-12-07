@@ -25,6 +25,7 @@ own Raspberry Pi and server, and I can explain how each part works.
 | 6 December 2026 | Help to test the sensors again, to fix "GPIO busy" and to reorganise the repository and the documents | Ran the tests on my Pi, reviewed and committed the new structure |
 | 6 December 2026 | Help with HTTPS, MQTT over TLS and encrypting the server disk | Did every step on my server and in AWS, and checked the result myself |
 | 6 December 2026 | The architecture diagram and the wiring diagram | Checked every label against my real setup and corrected the mistakes |
+| 7 December 2026 | An old newspaper style for the website, and changes to Settings and the Dashboard after I tested them | Chose the style from sketches, tested every change on my laptop and on the live site, and asked for changes when something did not work as I wanted (no Save button, the wrong card in Motion mode, small chart numbers) |
 | December 2026 | Editing a picture of my prototype | Used the edited picture on the website |
 | December 2026 | Making the promo video | Gave feedback until it showed OwlMum correctly, and put it on the home page |
 
@@ -90,4 +91,3 @@ it is a Raspberry Pi 400, so I corrected it.
   MQTT, FastAPI, the database and the website.
 - I made the decisions. For example, I chose not to add new features
   two days before the deadline, so the working system stayed stable.
-

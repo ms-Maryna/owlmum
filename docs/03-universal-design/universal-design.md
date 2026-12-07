@@ -115,9 +115,9 @@ first. Katie can see that Ella woke up three times last night.
 | Principle | How OwlMum follows it |
 |---|---|
 | Equitable use | It works for any family and any night light, and it gives the same information without a camera, so the child keeps their privacy. |
-| Flexibility in use | Each family measures their own night light, so OwlMum adapts to their room instead of using one fixed value. It can be set up again at any time. |
-| Simple and intuitive use | One button, four short steps and no numbers to type. |
-| Perceptible information | Alerts use plain words, colour and an icon together, so the meaning does not rely on colour alone. |
+| Flexibility in use | Each family measures their own night light, so OwlMum adapts to their room instead of using one fixed value. It can be measured again at any time, and the device can be disconnected and moved to another account. |
+| Simple and intuitive use | One button, four short steps and no numbers to type. Settings only shows the step that fits the chosen mode, and after Save settings a pop-up confirms the choice and offers the next step: Measure now or Go to dashboard. |
+| Perceptible information | Alerts use plain words, colour and an icon together, so the meaning does not rely on colour alone. When the bedside lamp turns on, the dashboard says "Bedside lamp on" and "Your child may be awake" in words. |
 | Tolerance for error | If the measurement fails, OwlMum explains how to fix it. Turning on the main light never sets off an alert by mistake. |
 | Low physical effort | Katie can check the room from bed on her phone, without walking to the room or opening the door. |
 | Size and space for approach and use | The buttons are large and the layout works on a small phone screen held in one hand. |
@@ -136,7 +136,8 @@ resistor and a 10k resistor. The full wiring is in
 
 - In the current prototype the alert appears on the dashboard and on the
   History page. A push notification to Katie's phone is the next step.
-- The dashboard does not count the wake ups yet. Katie counts them on
-  the History page.
+- A wake up is counted at most once every 10 minutes, so a child who
+  turns the lamp on and off quickly counts as one wake up. A parent may
+  want to change this pause, but it is fixed for now.
 - The light is measured in four levels, so a night light that is as
   bright as a lamp cannot be told apart from it.
