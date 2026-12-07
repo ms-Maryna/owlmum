@@ -56,6 +56,8 @@ function showData(data) {
 
   const nightLightMode = data.mode === "night_light";
   document.getElementById("modeLabel").textContent = nightLightMode ? "Night light mode" : "Motion mode";
+  document.getElementById("lightCard").classList.toggle("d-none", !nightLightMode);
+  document.getElementById("motionCard").classList.toggle("d-none", nightLightMode);
   document.getElementById("sensorLabel").textContent = "Ambient light";
 
   if (!data.device_online) {

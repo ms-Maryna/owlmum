@@ -26,6 +26,8 @@
           <small id="pairStatus" class="text-body-secondary">Not connected yet.</small>
         </div>
       </form>
+      <button type="button" class="btn btn-outline-moon mt-3 d-none" id="disconnectBtn">Disconnect device</button>
+      <p class="small text-body-secondary mt-2 mb-0 d-none" id="disconnectHelp">Disconnect it here first if you want to connect this OwlMum to a different account. Your saved readings stay in your account.</p>
     </div>
   </div>
 </div>
@@ -36,7 +38,7 @@
     <div class="step-number flex-shrink-0">2</div>
     <div class="flex-grow-1">
       <h2 class="h4">Choose your monitoring mode</h2>
-      <p class="text-body-secondary">Pick the one that fits your home. Your choice is saved straight away.</p>
+      <p class="text-body-secondary">Pick the one that fits your home, then press <strong>Save settings</strong>.</p>
       <div class="row g-3">
         <div class="col-md-6">
           <label class="content-section mode-option p-4 d-block">
@@ -61,17 +63,21 @@
           </label>
         </div>
       </div>
-      <p class="save-note mt-3 mb-0" id="modeSaved" role="status" aria-live="polite"></p>
+      <div class="d-flex align-items-center gap-3 flex-wrap mt-3">
+        <button type="button" class="btn btn-night btn-lg" id="saveModeBtn">Save settings</button>
+        <span class="save-note" id="modeSaved" role="status" aria-live="polite"></span>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Step 3a: night light set up -->
+<!-- Step 3: night light set up -->
 <div class="content-section p-4 mb-4 d-none" id="nightLightSection">
   <div class="d-flex gap-3">
     <div class="step-number flex-shrink-0">3</div>
     <div class="flex-grow-1">
       <h2 class="h4">Calibrate your night light</h2>
+      <p class="text-body-secondary">You can measure again at any time, for example after changing the bulb. The newest measurement replaces the old one.</p>
       <ol class="fs-5">
         <li>Go into your child's room.</li>
         <li>Turn off the main light and any lamps.</li>
@@ -89,12 +95,12 @@
   </div>
 </div>
 
-<!-- Step 3b: motion tips -->
+<!-- Step 4: where to put the device -->
 <div class="content-section p-4 mb-4 d-none" id="motionSection">
   <div class="d-flex gap-3">
     <div class="step-number flex-shrink-0">3</div>
     <div class="flex-grow-1">
-      <h2 class="h4">Place the motion sensor</h2>
+      <h2 class="h4">Place your OwlMum</h2>
       <ol class="fs-5 mb-0">
         <li>Put OwlMum on a shelf about one metre from the bed.</li>
         <li>Point the white dome at the bed, not at the door or a radiator.</li>

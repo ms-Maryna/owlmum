@@ -66,6 +66,15 @@ async def update_settings(update: DeviceSettingsUpdate, current_user: CurrentUse
     return device
 
 
+@router.delete("", status_code=status.HTTP_204_NO_CONTENT)
+async def disconnect_device(current_user: CurrentUser, db: Annotated[AsyncSession, Depends(get_db)]):
+    """Free the device so it can be connected to another account.
+    The user's saved readings and wake ups stay in their account."""
+    device = await get_my_device(current_user, db)
+    await db.delete(device)
+    await db.commit()
+
+
 @router.get("/live")
 async def get_live(current_user: CurrentUser, db: Annotated[AsyncSession, Depends(get_db)]):
     device = await get_my_device(current_user, db)

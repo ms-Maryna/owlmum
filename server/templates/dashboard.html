@@ -37,16 +37,22 @@
         <p class="stat-value mb-0" id="humidity">--</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-3">
+    <!-- Night light mode shows the light card, Motion mode shows the motion card -->
+    <div class="col-md-6 col-lg-3" id="lightCard">
       <div class="content-section stat-card">
         <p class="stat-label mb-1" id="sensorLabel">Ambient light</p>
         <p class="stat-value mb-0" id="sensorValue">--</p>
         <small class="text-body-secondary" id="sensorHint"></small>
       </div>
     </div>
+    <div class="col-md-6 col-lg-3 d-none" id="motionCard">
+      <div class="content-section stat-card">
+        <p class="stat-label mb-1">Motion</p>
+        <p class="stat-value mb-0" id="motionValue">--</p>
+      </div>
+    </div>
   </div>
 
-  <div class="row g-4 mb-4"><div class="col-md-6 col-lg-3"><div class="content-section stat-card"><p class="stat-label">Motion</p><p class="stat-value" id="motionValue">--</p></div></div></div>
   <div class="row g-4">
     <div class="col-lg-6">
       <div class="content-section p-4 h-100">
