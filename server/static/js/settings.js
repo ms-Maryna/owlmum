@@ -16,6 +16,9 @@ if (user) {
   document.getElementById("saveModeBtn").addEventListener("click", saveMode);
   document.getElementById("measureBtn").addEventListener("click", measure);
   document.getElementById("disconnectBtn").addEventListener("click", disconnectDevice);
+  document.getElementById("measureNowBtn").addEventListener("click", () => {
+    document.getElementById("nightLightSection").scrollIntoView({ behavior: "smooth" });
+  });
 }
 
 async function loadDevice() {
@@ -43,6 +46,14 @@ function showDevice() {
   document.getElementById("nightLightStatus").textContent = !connected || device.night_light_level === null
     ? "Not set up yet."
     : `Saved: light level ${device.night_light_level} of 3.`;
+}
+
+// A pop-up with a "Go to dashboard" button, and "Measure now" when it helps
+function showSettingsModal(title, message, offerMeasure) {
+  document.getElementById("settingsModalTitle").textContent = title;
+  document.getElementById("settingsModalMessage").textContent = message;
+  document.getElementById("measureNowBtn").classList.toggle("d-none", !offerMeasure);
+  showModal("settingsModal");
 }
 
 // Night light mode shows the Measure step, Motion mode shows where to place the sensor
@@ -85,6 +96,13 @@ async function saveMode() {
     showDevice();
     const name = mode === "night_light" ? "Night light mode" : "Motion mode";
     note.textContent = `Saved: ${name} is on.`;
+    if (mode === "night_light") {
+      showSettingsModal("Settings saved",
+        "Night light mode is on. Now measure your night light: turn on only the night light and press Measure light level.",
+        true);
+    } else {
+      showSettingsModal("Settings saved", "Motion mode is on. You can see the room on your dashboard.", false);
+    }
   } else {
     note.textContent = "";
     showError(getErrorMessage(await response.json()));
@@ -142,7 +160,7 @@ async function waitForResult() {
   await loadDevice();
   const result = data.calibration_result;
   if (result && result.ok) {
-    showSuccess(result.message);
+    showSettingsModal("Night light measured", result.message, false);
   } else {
     showError(result ? result.message : "Something went wrong. Please try again.");
   }

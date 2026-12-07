@@ -39,10 +39,10 @@ body::after {
   background-size: 120px auto;
   transform: scaleX(-1);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
-main, footer, .hero, .section { position: relative; z-index: 1; }
+/* No z-index on main: a modal inside main must stay above the dark backdrop */
 .site-header { position: relative; z-index: 2; }
 
 /* Keep the page narrower so the flowers never cover the text */
