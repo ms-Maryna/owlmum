@@ -56,6 +56,7 @@ log in. A user can only see and change their own data.
 | `GET /api/device` | The user's device |
 | `PUT /api/device` | Connect a device by its name |
 | `PATCH /api/device/settings` | Choose Motion or Night light mode |
+| `DELETE /api/device` | Disconnect the device so it can be connected to another account |
 | `GET /api/device/live` | Newest readings, online or offline, warnings |
 | `POST /api/device/calibrate` | Ask the Pi to measure the night light |
 | `POST /api/device/moonlight` | Turn the Moonlight on or off |

@@ -8,9 +8,14 @@ if (user) {
   await loadDevice();
   document.getElementById("pairForm").addEventListener("submit", pairDevice);
   document.querySelectorAll('input[name="mode"]').forEach((radio) => {
-    radio.addEventListener("change", () => saveMode(radio.value));
+    radio.addEventListener("change", () => {
+      document.getElementById("modeSaved").textContent = "Not saved yet.";
+      showModeSections(radio.value);
+    });
   });
+  document.getElementById("saveModeBtn").addEventListener("click", saveMode);
   document.getElementById("measureBtn").addEventListener("click", measure);
+  document.getElementById("disconnectBtn").addEventListener("click", disconnectDevice);
 }
 
 async function loadDevice() {
@@ -32,14 +37,18 @@ function showDevice() {
     radio.disabled = !connected;
     radio.checked = connected && radio.value === device.mode;
   });
-  const nightLight = connected && device.mode === "night_light";
-  document.getElementById("nightLightSection").classList.toggle("d-none", !nightLight);
-  document.getElementById("motionSection").classList.toggle("d-none", !connected || nightLight);
-  if (connected) {
-    document.getElementById("nightLightStatus").textContent = device.night_light_level === null
-      ? "Not set up yet."
-      : `Saved: light level ${device.night_light_level} of 3.`;
-  }
+  showModeSections(connected ? device.mode : null);
+  document.getElementById("disconnectBtn").classList.toggle("d-none", !connected);
+  document.getElementById("disconnectHelp").classList.toggle("d-none", !connected);
+  document.getElementById("nightLightStatus").textContent = !connected || device.night_light_level === null
+    ? "Not set up yet."
+    : `Saved: light level ${device.night_light_level} of 3.`;
+}
+
+// Night light mode shows the Measure step, Motion mode shows where to place the sensor
+function showModeSections(mode) {
+  document.getElementById("nightLightSection").classList.toggle("d-none", mode !== "night_light");
+  document.getElementById("motionSection").classList.toggle("d-none", mode !== "motion");
 }
 
 async function pairDevice(event) {
@@ -59,7 +68,12 @@ async function pairDevice(event) {
   }
 }
 
-async function saveMode(mode) {
+async function saveMode() {
+  if (device === null) {
+    showError("Connect your device first.");
+    return;
+  }
+  const mode = document.querySelector('input[name="mode"]:checked').value;
   const response = await authFetch("/api/device/settings", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -77,7 +91,37 @@ async function saveMode(mode) {
   }
 }
 
+async function disconnectDevice() {
+  if (!confirmDisconnect()) return;
+  const response = await authFetch("/api/device", { method: "DELETE" });
+  if (response.ok) {
+    device = null;
+    document.getElementById("deviceName").value = "";
+    document.getElementById("modeSaved").textContent = "";
+    showDevice();
+    showSuccess("Your OwlMum is disconnected. You can now connect it to another account.");
+  } else {
+    showError(getErrorMessage(await response.json()));
+  }
+}
+
+function confirmDisconnect() {
+  const button = document.getElementById("disconnectBtn");
+  if (button.dataset.confirm === "yes") return true;
+  button.dataset.confirm = "yes";
+  button.textContent = "Press again to disconnect";
+  setTimeout(() => {
+    button.dataset.confirm = "";
+    button.textContent = "Disconnect device";
+  }, 4000);
+  return false;
+}
+
 async function measure() {
+  if (device === null) {
+    showError("Connect your device first.");
+    return;
+  }
   const response = await authFetch("/api/device/calibrate", { method: "POST" });
   if (!response.ok) {
     showError(getErrorMessage(await response.json()));
