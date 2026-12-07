@@ -3,6 +3,7 @@ import { formatTime } from "/static/js/utils.js";
 
 const heartBeatRate = 2000;
 let wakeTimer = 0;
+let lampWasOn = false;
 
 const user = await requireLogin();
 if (user) {
@@ -72,14 +73,30 @@ function showData(data) {
   document.getElementById("humidity").textContent =
     data.humidity === null ? "--" : `${data.humidity.toFixed(0)} %`;
 
+  // The bedside lamp is on when the light matches the level the parent measured
+  const lampOn = nightLightMode && data.light_level !== null && data.light_level > 0
+    && data.light_level === data.night_light_level;
   document.getElementById("sensorValue").textContent = data.light_label;
-  document.getElementById("sensorHint").textContent = data.light_level === null ? "No reading" : `Level ${data.light_level} of 3`;
+  document.getElementById("sensorHint").textContent = lampOn
+    ? "Your child may be awake"
+    : data.light_level === null ? "No reading" : `Level ${data.light_level} of 3`;
+  if (lampOn && !lampWasOn) {
+    // Show the new wake up straight away, not at the next refresh
+    setTimeout(loadWakeEvents, 1000);
+  }
+  lampWasOn = lampOn;
   document.getElementById("motionValue").textContent = data.motion ? "Detected" : "No motion";
 
   document.getElementById("moonlight").checked = data.moonlight;
 
   const alerts = document.getElementById("alerts");
   alerts.innerHTML = "";
+  if (lampOn) {
+    const lamp = document.createElement("div");
+    lamp.className = "alert alert-info";
+    lamp.textContent = "The bedside lamp is on. Your child may be awake.";
+    alerts.appendChild(lamp);
+  }
   data.warnings.forEach((text) => {
     const alert = document.createElement("div");
     alert.className = "alert alert-warning";
@@ -106,7 +123,7 @@ async function loadWakeEvents() {
   events.forEach((event) => {
     const item = document.createElement("li");
     item.className = "mb-2";
-    const how = event.source === "night_light" ? "Night light detected" : "Motion detected";
+    const how = event.source === "night_light" ? "Bedside lamp turned on" : "Motion detected";
     item.textContent = `${formatTime(event.date_timestamp)} — ${how}`;
     list.appendChild(item);
   });

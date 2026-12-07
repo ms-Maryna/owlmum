@@ -214,3 +214,35 @@ Finally I checked the security: the API answers `401` without a token,
 and SSH accepts only my key (`passwordauthentication no`). I also drew
 the architecture diagram and the wiring diagram, and added a photo of
 the real circuit.
+
+## 7 December 2026: style and settings
+
+I gave the website the look of an old newspaper, because I wanted it to
+feel calm and personal rather than like a technical tool. The new
+`gazette.css` sits on top of `main.css` and only changes colours,
+fonts and frames, so the HTML, JavaScript and server code stayed the
+same. Photos and the video are shown in sepia and get their colour back
+on hover, and hand-drawn flowers run down both sides on wide screens.
+
+Then I tested the Settings page myself and did not like it:
+
+- The mode was saved the moment you clicked it, with no message, so it
+  felt like nothing had happened. I added a Save settings button and a
+  pop-up that confirms the choice and offers Go to dashboard. In Night
+  light mode it also offers Measure now.
+- Settings and the Dashboard now show only what fits the chosen mode:
+  the Measure step and the light card for Night light mode, the sensor
+  placement tips and the motion card for Motion mode.
+- A device could only ever belong to one account. I added a Disconnect
+  device button (`DELETE /api/device`) so the device can be moved to
+  another account. The parent's saved readings stay in their account.
+- When the light matches the measured level, the dashboard now says
+  "Bedside lamp on" and "Your child may be awake", and the activity list
+  updates straight away.
+- The numbers on the History charts were too small to read, so I made
+  them larger.
+
+I found two problems while testing. Browsers kept the old JavaScript in
+their cache, so I added a version number to the file links. And the
+flower layer covered the pop-ups, so I moved it behind the page.
+
