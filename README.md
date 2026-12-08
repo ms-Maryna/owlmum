@@ -15,6 +15,7 @@ the phone, without opening the door.
 - Author: Maryna Hordiienko
 - Module: Internet of Things, BSc (Hons) in Computing in Software
   Development, Dundalk Institute of Technology, 2026/27
+- GitHub Repository: https://github.com/ms-Maryna/owlmum
 
 <p align="center">
   <img src="server/static/images/owlmum-owl.jpg" alt="The OwlMum prototype: a black owl on a starry box" width="300">
